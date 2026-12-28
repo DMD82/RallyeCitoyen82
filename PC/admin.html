@@ -164,6 +164,18 @@
           <div class="card-desc">Synchronise les noms et établissements des équipes dans les onglets Fil Rouge et Saisie Fil Rouge. À faire avant le jour J.</div>
           <button class="btn primary" onclick="lancer('updateFilRouge', {})">▶ Mettre à jour</button>
         </div>
+        <div class="action-card">
+          <div class="card-icon">🧭</div>
+          <div class="card-title">Répartir les premiers ateliers</div>
+          <div class="card-desc">Donne à chaque équipe l'atelier où aller après la cérémonie (onglet « Premiers ateliers », modifiable à la main). À relancer si un atelier ferme : écrire FERME dans la colonne Présence de l'onglet Ateliers. Seules les équipes concernées changent.</div>
+          <button class="btn primary" onclick="lancer('adminAction', {action:'repartirPremiers'})">▶ Répartir</button>
+        </div>
+        <div class="action-card">
+          <div class="card-icon">🏷️</div>
+          <div class="card-title">Figer les étiquettes</div>
+          <div class="card-desc">À faire quand les étiquettes partent à l'impression. Si un premier atelier change ensuite, le guichet le signale et son écran fait foi.</div>
+          <button class="btn" onclick="if(confirm('Les étiquettes sont-elles prêtes à imprimer ?'))lancer('adminAction', {action:'figerEtiquettes'})">Figer</button>
+        </div>
       </div>
     </div>
 
