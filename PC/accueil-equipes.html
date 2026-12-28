@@ -111,6 +111,10 @@
   .badge-cd-sm{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:4px;background:rgba(26,39,68,0.1);color:var(--navy);margin-left:3px;}
 
   /* GUICHET */
+  .gu-aide{font-size:15px;line-height:1.4;color:var(--text2);margin-bottom:10px;}
+  .gu-rech{margin-bottom:12px;}.gu-rech input{min-height:50px;font-size:17px;}
+  .gu-tuiles.larges{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+  .gu-tuiles small{display:block;font-size:14px;opacity:.85;}
   .gu-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:14px;}
   .gu-choix button{min-height:58px;padding:6px;border:1.5px solid var(--border2);border-radius:10px;background:var(--white);color:var(--navy);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px;cursor:pointer;}
   .gu-choix small{display:block;font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:13px;color:var(--text2);margin-top:2px;}
@@ -219,6 +223,8 @@
 
   <!-- GUICHET : le chef d'équipe donne son numéro -->
   <div class="panel active" id="panel-guichet">
+    <p class="gu-aide">Le chef d'équipe donne son numéro, ou le nom de son équipe et son établissement. Touchez son équipe, puis le nombre de présents.</p>
+    <div class="search-wrap gu-rech"><input type="search" id="guRech" placeholder="Numéro, nom de l'équipe ou établissement" aria-label="Chercher une équipe" autocomplete="off" oninput="dessinerGuichet()"></div>
     <div class="gu-choix" id="guChoix" role="group" aria-label="Mon guichet"></div>
     <div id="guAttente" role="status"></div>
     <div id="guFiche"></div>
@@ -364,20 +370,30 @@ function guAppliquer() {
   });
 }
 
+// Un numéro seul : cette équipe. Sinon chaque mot est cherché dans le nom et l'établissement.
+function guChercher(q) {
+  if (/^\d+$/.test(q)) return equipesData.filter(e => Number(e.num) === Number(q));
+  const mots = sansAccent(q).split(/[^a-z0-9]+/).filter(Boolean);
+  return !mots.length ? [] : equipesData.filter(e => { const t = sansAccent(e.num + ' ' + e.nom + ' ' + e.etab); return mots.every(m => t.includes(m)); });
+}
+
 function dessinerGuichet() {
   const max = equipesData.reduce((m, e) => Math.max(m, Number(e.num) || 0), 0), n = Math.max(1, Math.ceil(max / TAILLE_GUICHET));
   if (guichet >= n) guichet = 0;
   const de = i => equipesData.filter(e => Math.floor(((Number(e.num) || 1) - 1) / TAILLE_GUICHET) === i);
-  document.getElementById('guChoix').innerHTML = Array.from({ length: n }, (_, i) => {
+  document.getElementById('guChoix').innerHTML = !equipesData.length ? '' : Array.from({ length: n }, (_, i) => {
     const reste = de(i).filter(e => e.presence !== 'OUI' && e.presence !== 'NON_VENU').length;
     return '<button data-gu="' + i + '" aria-pressed="' + (i === guichet) + '">' + (i * TAILLE_GUICHET + 1) + ' à ' + Math.min(max, (i + 1) * TAILLE_GUICHET) + '<small>' + (reste ? reste + ' à venir' : 'complet') + '</small></button>';
   }).join('');
   const att = Object.keys(guFile).length;
   document.getElementById('guAttente').innerHTML = att && guEchec ? '<div class="gu-reseau">Pas de réseau : ' + pluriel(att, 'pointage') + ' en attente dans ce téléphone. Continuez, l\'envoi reprendra tout seul.</div>' : '';
   document.getElementById('guFiche').innerHTML = ficheGuichet(equipesData.find(e => String(e.num) === guNum));
-  document.getElementById('guTuiles').innerHTML = de(guichet).map(e =>
-    '<button class="' + (e.presence === 'OUI' ? 'oui' : e.presence === 'NON_VENU' ? 'abs' : '') + (guFile[e.num] ? ' file' : '') + (String(e.num) === guNum ? ' on' : '') + '" data-gn="' + esc(e.num) + '" aria-label="Équipe ' + esc(e.num) + ', ' + esc(e.nom) + (e.presence === 'OUI' ? ', arrivée' : '') + '"><b>' + esc(e.num) + '</b><span>' + esc(e.nom) + '</span></button>').join('') ||
-    '<div class="vide">Aucune équipe dans cette série.</div>';
+  const q = document.getElementById('guRech').value.trim(), liste = q ? guChercher(q) : de(guichet);
+  document.getElementById('guChoix').style.display = q ? 'none' : '';
+  document.getElementById('guTuiles').classList.toggle('larges', !!q);
+  document.getElementById('guTuiles').innerHTML = liste.map(e =>
+    '<button class="' + (e.presence === 'OUI' ? 'oui' : e.presence === 'NON_VENU' ? 'abs' : '') + (guFile[e.num] ? ' file' : '') + (String(e.num) === guNum ? ' on' : '') + '" data-gn="' + esc(e.num) + '" aria-label="Équipe ' + esc(e.num) + ', ' + esc(e.nom) + (e.presence === 'OUI' ? ', arrivée' : '') + '"><b>' + esc(e.num) + '</b><span>' + esc(e.nom) + (q ? '<small>' + esc(e.etab) + '</small>' : '') + '</span></button>').join('') ||
+    '<div class="vide">' + (!equipesData.length ? 'Aucune équipe chargée. Vérifiez le code du PC, puis actualisez.' : q ? 'Aucune équipe trouvée. Essayez un seul mot, ou l\'établissement.' : 'Aucune équipe dans cette série.') + '</div>';
   const arr = equipesData.filter(e => e.presence === 'OUI');
   document.getElementById('statsGuichet').innerHTML = [['Équipes arrivées', arr.length + ' / ' + equipesData.length], ['Élèves arrivés', arr.reduce((s, e) => s + (Number(e.effectifs) || 0), 0)]]
     .map(x => '<div class="stat-card"><div class="stat-label">' + x[0] + '</div><div class="stat-val">' + x[1] + '</div></div>').join('');
@@ -404,7 +420,7 @@ document.addEventListener('click', ev => {
   const d = b.dataset, e = equipesData.find(x => String(x.num) === guNum);
   if (d.gu) { guichet = Number(d.gu); guNum = ''; guGarder(); }
   if (d.gn) guNum = d.gn;
-  if (d.gx === 'suite') guNum = '';
+  if (d.gx === 'suite') { guNum = ''; document.getElementById('guRech').value = ''; }
   if (d.gx === 'autre') return selectionnerEquipe(guNum);
   if (d.gx === 'retour' && e) { e.presence = 'NON'; }
   if (d.gc && e) {
