@@ -220,6 +220,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 let tousResultats  = [];
 let resultatsAffiches = [];
 let sortCol        = 'notePonderee';
@@ -363,8 +366,8 @@ function renderTable() {
           <span class="eq-num">${r.num}</span>
           ${estCD ? '<span class="cd-badge">CD</span>' : ''}
         </div>
-        <div class="eq-nom">${r.nom}</div>
-        <div class="eq-etab">${r.etab}</div>
+        <div class="eq-nom">${esc(r.nom)}</div>
+        <div class="eq-etab">${esc(r.etab)}</div>
       </td>
       <td>
         <div class="prog-wrap">

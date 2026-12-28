@@ -72,6 +72,12 @@
   .select-wrap select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(26,39,68,0.08); }
   .select-wrap::after { content: '▾'; position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 13px; pointer-events: none; }
 
+  .motifs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .motifs button { padding: 10px 14px; border: 1.5px solid var(--border2); border-radius: 10px; background: var(--white); color: var(--text); font: 600 14px 'Source Sans 3', sans-serif; cursor: pointer; }
+  .motifs button:hover, .motifs button:focus-visible { border-color: var(--navy); }
+  .aide-champ { font-size: 13px; color: var(--text2); margin-top: 8px; }
+  .motif-input.manque { border-color: var(--red); background: var(--red-lt); }
+
   /* ── GRILLE VALEURS ── */
   .valeurs-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px; }
   @media (max-width: 500px) { .valeurs-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -210,18 +216,20 @@
     </div>
 
     <div class="section">
-      <div class="section-head">Motif (optionnel)</div>
+      <div class="section-head">Motif</div>
       <div class="section-body">
-        <input type="text" class="motif-input" id="motif"
-          placeholder="Ex: Tenue irréprochable, Retard au départ…">
+        <input type="text" class="motif-input" id="motif" maxlength="160" required
+          placeholder="Ex : Tenue irréprochable, Retard au départ…">
+        <div class="motifs" id="motifsRapides"></div>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-head">Attribué par (optionnel)</div>
+      <div class="section-head">Votre nom</div>
       <div class="section-body">
-        <input type="text" class="motif-input" id="attribuePar"
-          placeholder="Ex: Jury atelier 12, Équipe organisation…">
+        <input type="text" class="motif-input" id="attribuePar" maxlength="60" required autocomplete="name"
+          placeholder="Prénom et nom">
+        <p class="aide-champ">Gardé sur ce téléphone, pour ne pas le retaper.</p>
       </div>
     </div>
 
@@ -268,6 +276,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 const VALEURS = [
   { val: -5, label: '-5', sub: 'Grave' },
   { val: -2, label: '-2', sub: 'Modéré' },
@@ -277,6 +288,12 @@ const VALEURS = [
   { val: +5, label: '+5', sub: 'Excellent' }
 ];
 
+// Motifs proposés selon le signe de la valeur choisie.
+const MOTIFS = {
+  plus:  ['Aide à un partenaire', 'Tenue et politesse', 'Entraide dans l\'équipe', 'Aide au rangement'],
+  moins: ['Retard au départ', 'Manque de respect', 'Dégradation', 'Équipe dispersée']
+};
+
 let equipesData  = [];
 let historique   = [];
 let selectedVal  = null;
@@ -284,6 +301,9 @@ let selectedVal  = null;
 // ── INIT ──
 document.addEventListener('DOMContentLoaded', () => {
   buildValeurs();
+  proposerMotifs();
+  try { document.getElementById('attribuePar').value = localStorage.getItem('bm_nom') || ''; } catch (e) {}
+  ['motif', 'attribuePar'].forEach(id => document.getElementById(id).addEventListener('input', ev => ev.target.classList.remove('manque')));
   chargerDonnees();
 });
 
@@ -343,11 +363,25 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => setInterval(() => chargerDonnees(true), 30000), 5000);
 });
 
+function proposerMotifs() {
+  const zone  = document.getElementById('motifsRapides');
+  const liste = selectedVal === null ? [] : MOTIFS[selectedVal > 0 ? 'plus' : 'moins'];
+  zone.textContent = '';
+  liste.forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = m;
+    b.onclick = () => { const c = document.getElementById('motif'); c.value = m; c.classList.remove('manque'); };
+    zone.appendChild(b);
+  });
+}
+
 // ── SÉLECTION VALEUR ──
 function selectVal(val, btn) {
   document.querySelectorAll('.val-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
   selectedVal = val;
+  proposerMotifs();
   updateResume();
 }
 
@@ -376,7 +410,13 @@ async function enregistrer() {
   if (!num) { toast('Sélectionnez une équipe', 'wrn'); return; }
   if (selectedVal === null) { toast('Sélectionnez une valeur', 'wrn'); return; }
 
-  const motif = document.getElementById('motif').value.trim();
+  const champMotif = document.getElementById('motif');
+  const champNom   = document.getElementById('attribuePar');
+  const motif = champMotif.value.trim();
+  const nom   = champNom.value.trim();
+  if (motif.length < 3) { champMotif.classList.add('manque'); champMotif.focus(); toast('Indiquez le motif', 'wrn'); return; }
+  if (nom.length < 2)   { champNom.classList.add('manque');   champNom.focus();   toast('Indiquez votre nom', 'wrn'); return; }
+  try { localStorage.setItem('bm_nom', nom); } catch (e) {}
   const btn   = document.getElementById('btnSave');
   btn.disabled = true;
   btn.innerHTML = '<span class="spin"></span> Enregistrement…';
@@ -386,7 +426,7 @@ async function enregistrer() {
       numEquipe:   num,
       valeur:      selectedVal,
       motif:       motif,
-      attribuePar: document.getElementById('attribuePar').value.trim()
+      attribuePar: nom
     }));
     const res = await apiGet(`saveBonusMalus&data=${data}`);
 
@@ -398,7 +438,7 @@ async function enregistrer() {
       toast(`${selectedVal > 0 ? '+' : ''}${selectedVal} attribué à l'équipe ${num}`, 'ok');
       historique.unshift({
         num, nom: eq ? eq.nom : '', valeur: selectedVal,
-        motif, total: res.nouveauTotal,
+        motif, attribuePar: nom, total: res.nouveauTotal,
         horodatage: new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' })
       });
       majBadge();
@@ -450,7 +490,7 @@ function renderHistorique() {
       <div class="bm-equipe-header" onclick="toggleBM('${rid}')">
         <span class="toggle-icon" id="icon-${rid}">▶</span>
         <span class="eq-num">${num}</span>
-        <span style="font-weight:600;margin-left:6px">${eq.nom}</span>
+        <span style="font-weight:600;margin-left:6px">${esc(eq.nom)}</span>
         <span style="margin-left:auto;display:flex;gap:6px;align-items:center">
           ${nbPos > 0 ? '<span class="val-chip pos">+' + nbPos + ' bonus</span>' : ''}
           ${nbNeg > 0 ? '<span class="val-chip neg">' + nbNeg + ' malus</span>' : ''}
@@ -468,10 +508,10 @@ function renderHistorique() {
     eq.entries.forEach(e2 => {
       const isPos = e2.valeur > 0;
       h += `<tr style="border-top:1px solid var(--border)">
-        <td style="padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${e2.horodatage || '—'}</td>
+        <td style="padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${esc(e2.horodatage) || '—'}</td>
         <td style="padding:6px 10px;text-align:center"><span class="val-chip ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : ''}${e2.valeur}</span></td>
-        <td style="padding:6px 10px;color:var(--text2)">${e2.motif || '—'}</td>
-        <td style="padding:6px 10px;color:var(--text3);font-size:11px">${e2.attribuePar || '—'}</td>
+        <td style="padding:6px 10px;color:var(--text2)">${esc(e2.motif) || '—'}</td>
+        <td style="padding:6px 10px;color:var(--text3);font-size:11px">${esc(e2.attribuePar) || '—'}</td>
       </tr>`;
     });
     h += `</tbody></table>

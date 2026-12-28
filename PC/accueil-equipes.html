@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Accueil Équipes — Rallye Citoyen 2026</title>
+<title>Accueil des équipes - Rallye Citoyen</title>
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <style>
@@ -110,6 +110,77 @@
   .chip-abs{display:inline-flex;align-items:center;gap:4px;background:var(--orange-lt);color:var(--orange);border:1px solid #e8c07a;border-radius:8px;padding:2px 8px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;}
   .badge-cd-sm{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:4px;background:rgba(26,39,68,0.1);color:var(--navy);margin-left:3px;}
 
+  /* GUICHET */
+  .gu-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:14px;}
+  .gu-choix button{min-height:58px;padding:6px;border:1.5px solid var(--border2);border-radius:10px;background:var(--white);color:var(--navy);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px;cursor:pointer;}
+  .gu-choix small{display:block;font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:13px;color:var(--text2);margin-top:2px;}
+  .gu-choix [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--white);}
+  .gu-choix [aria-pressed=true] small{color:var(--gold-mid);}
+  .gu-fiche{background:var(--white);border:1px solid var(--border);border-left:6px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px var(--shadow);scroll-margin-top:120px;}
+  .gu-fiche.ok{border-left-color:var(--green);}
+  .gu-tete{display:flex;gap:16px;align-items:center;}
+  .gu-tete b{font-family:'IBM Plex Mono',monospace;font-size:46px;line-height:1;color:var(--navy);}
+  .gu-tete strong{display:block;font-size:20px;line-height:1.2;color:var(--navy);overflow-wrap:anywhere;}
+  .gu-tete span{font-size:15px;color:var(--text2);}
+  .gu-dire{margin:12px 0 8px;font-size:16px;}
+  .gu-nb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+  .gu-nb button{min-height:60px;border:2px solid var(--green);border-radius:10px;background:var(--white);color:var(--green);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:26px;cursor:pointer;}
+  .gu-nb button:active,.gu-nb .prevu{background:var(--green-lt);}
+  .gu-prem{border-left:5px solid var(--green);background:var(--green-lt);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0 14px;font-size:15px;color:var(--text2);}
+  .gu-prem strong{display:block;font-size:22px;line-height:1.25;color:var(--text);}
+  .gu-prem em{display:block;font-style:normal;font-weight:600;color:var(--red);margin-top:4px;}
+  .gu-bts{display:flex;gap:8px;flex-wrap:wrap;}
+  .gu-bts .btn{min-height:46px;font-size:15px;}
+  .gu-tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;}
+  .gu-tuiles button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-height:58px;padding:6px 10px;border:1.5px solid var(--border2);border-radius:10px;background:var(--white);color:var(--text);cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.2;}
+  .gu-tuiles b{font-family:'IBM Plex Mono',monospace;font-size:22px;}
+  .gu-tuiles span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .gu-tuiles .oui{background:var(--green);border-color:var(--green);color:var(--white);}
+  .gu-tuiles .abs{color:var(--text2);background:var(--bg2);text-decoration:line-through;}
+  .gu-tuiles .file{border-style:dashed;border-color:var(--gold);}
+  .gu-tuiles .on{outline:3px solid var(--gold);outline-offset:1px;}
+  .gu-choix button:focus-visible,.gu-nb button:focus-visible,.gu-tuiles button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;}
+  .gu-reseau{background:var(--gold-lt);border:1px solid var(--gold-mid);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:15px;}
+  @media(max-width:560px){.gu-choix{grid-template-columns:repeat(3,minmax(0,1fr));}.gu-nb{grid-template-columns:repeat(4,minmax(0,1fr));}.gu-tuiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+  /* PAR ÉTABLISSEMENT */
+  .et-card{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--border2);border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px var(--shadow);}
+  .et-card.fait{border-left-color:var(--green);}
+  .et-card.partiel{border-left-color:var(--orange);}
+  .et-top{display:flex;align-items:center;gap:12px;padding:13px 16px;flex-wrap:wrap;}
+  .et-txt{flex:1;min-width:180px;}
+  .et-nom{font-weight:700;font-size:17px;color:var(--navy);line-height:1.25;}
+  .et-sous{font-size:14px;color:var(--text2);margin-top:2px;}
+  .et-act{display:flex;gap:8px;flex-wrap:wrap;}
+  .et-act .btn{min-height:44px;font-size:15px;}
+  .et-det{border-top:1px solid var(--border);padding:4px 16px 14px;}
+  .et-eq{display:grid;grid-template-columns:44px minmax(0,1fr) 84px 170px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
+  .et-eq b{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--navy);}
+  .et-eq input,.et-eq select{width:100%;min-height:44px;padding:8px 10px;background:var(--bg);border:1.5px solid var(--border2);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:16px;color:var(--text);}
+  .et-eq input:focus,.et-eq select:focus,.search-wrap input:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
+  .et-eq .nm{font-weight:600;font-size:15px;overflow-wrap:anywhere;}
+  .et-pied{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:12px;}
+  .et-warn{color:var(--red);font-size:14px;font-weight:600;}
+  .vide{padding:36px;text-align:center;color:var(--text3);font-style:italic;}
+  .spin-in{display:inline-block;width:14px;height:14px;border:2px solid var(--border2);border-top-color:var(--navy);border-radius:50%;animation:rot .6s linear infinite;}
+  #impression{display:none;}
+  .filter-btn,.tab{color:var(--text2);}.filter-btn{min-height:40px;}.filter-btn.active{color:var(--white);}.tab.active{color:var(--navy);}.stat-label{color:var(--text2);}
+  @media(max-width:560px){.search-wrap{flex-basis:100%;}.nav-info span{display:none;}}
+  @media(max-width:560px){
+    main{padding:14px 12px 60px;}
+    .tabs{padding:0 8px;overflow-x:auto;}.tab{padding:13px 10px;white-space:nowrap;}
+    .et-act{width:100%;}.et-act .btn{flex:1;justify-content:center;}
+    .et-eq{grid-template-columns:36px minmax(0,1fr) 74px;}.et-eq select{grid-column:2/-1;}
+  }
+  @media print{
+    body>*:not(#impression){display:none!important;}
+    #impression{display:block;font-size:11pt;color:#000;}
+    #impression h1{font-size:15pt;margin-bottom:8pt;}
+    #impression h2{font-size:12pt;margin:10pt 0 3pt;}
+    #impression section{break-inside:avoid;}
+    #impression td,#impression th{border:1px solid #888;padding:3pt 5pt;font-size:10.5pt;color:#000;}
+  }
+
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--navy);color:white;padding:11px 22px;border-radius:30px;font-family:'IBM Plex Mono',monospace;font-size:12px;z-index:999;transition:transform .25s;letter-spacing:.04em;box-shadow:0 8px 30px rgba(26,39,68,0.25);white-space:nowrap;}
   .toast.on{transform:translateX(-50%) translateY(0);}
   .toast.ok{background:var(--green);}
@@ -130,13 +201,15 @@
 
 <div class="tabs-wrap">
   <div class="tabs">
-    <div class="tab active" id="tab-accueil" onclick="showTab('accueil')">Accueil</div>
+    <div class="tab active" id="tab-guichet" onclick="showTab('guichet');dessinerGuichet()">Guichet</div>
+    <div class="tab" id="tab-etab" onclick="showTab('etab');dessinerEtabs()">Par établissement</div>
+    <div class="tab" id="tab-accueil" onclick="showTab('accueil')">Corriger une équipe</div>
     <div class="tab" id="tab-recap" onclick="showTabRecap()">
       Récapitulatif <span class="n" id="badgeArrivees">0</span>
     </div>
     <div class="nav-spacer"></div>
     <div class="nav-info">
-      <span id="lastUpdate">—</span>
+      <span id="lastUpdate">-</span>
       <button class="btn-sm" onclick="chargerDonnees(true)">↻</button>
     </div>
   </div>
@@ -144,15 +217,39 @@
 
 <main>
 
-  <!-- ACCUEIL -->
-  <div class="panel active" id="panel-accueil">
+  <!-- GUICHET : le chef d'équipe donne son numéro -->
+  <div class="panel active" id="panel-guichet">
+    <div class="gu-choix" id="guChoix" role="group" aria-label="Mon guichet"></div>
+    <div id="guAttente" role="status"></div>
+    <div id="guFiche"></div>
+    <div class="gu-tuiles" id="guTuiles"></div>
+    <div class="stats-bar" id="statsGuichet" style="margin-top:18px"></div>
+  </div>
+
+  <!-- PAR ÉTABLISSEMENT -->
+  <div class="panel" id="panel-etab">
+    <div class="stats-bar" id="statsEtab"></div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="searchEtab" placeholder="Établissement, équipe ou numéro" aria-label="Rechercher" oninput="dessinerEtabs()">
+      </div>
+      <button class="filter-btn active" data-fe="attendus" onclick="filtreEtab(this)">Attendus</button>
+      <button class="filter-btn" data-fe="arrives" onclick="filtreEtab(this)">Arrivés</button>
+      <button class="filter-btn" data-fe="tous" onclick="filtreEtab(this)">Tous</button>
+      <button class="filter-btn" onclick="imprimerListe()">Imprimer la liste</button>
+    </div>
+    <div id="listeEtab"></div>
+  </div>
+
+  <!-- PAR ÉQUIPE -->
+  <div class="panel" id="panel-accueil">
 
     <div class="section">
       <div class="section-head">Sélection de l'équipe</div>
       <div class="section-body">
         <div class="select-wrap">
           <select id="selEquipe" onchange="onEquipeChange()">
-            <option value="">— Choisir une équipe —</option>
+            <option value="">Choisir une équipe</option>
           </select>
         </div>
       </div>
@@ -228,13 +325,257 @@
   </div>
 
 </main>
-<div class="toast" id="toast"></div>
+<div id="impression"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 let equipesData   = [];
 let presenceState = 'NON';
 let cdState = 'NON';
 let currentFilter = 'tous';
+let etabFiltre  = 'attendus';
+let etabOuvert  = '';       // établissement dont le détail est ouvert
+let etabEnvoi   = '';       // établissement en cours d'enregistrement
+const brouillon = {};       // corrections pas encore enregistrées : { num: { p, nb } }
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+function sansAccent(v) { return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+/* ---- Guichet : le chef d'équipe donne son numéro et son effectif ----
+   La réponse est immédiate à l'écran ; l'envoi se fait derrière, par petits
+   paquets. Sans réseau, les pointages restent dans le téléphone et repartent
+   dès qu'il revient. */
+const TAILLE_GUICHET = 20;
+let guichet = 0, guNum = '', guFile = {}, guEnvoi = false, guEchec = false;
+try { guichet = Number(localStorage.getItem('rc_guichet')) || 0; guFile = JSON.parse(localStorage.getItem('rc_pointages') || '{}') || {}; } catch (e) { /* stockage indisponible */ }
+
+function guGarder() { try { localStorage.setItem('rc_guichet', guichet); localStorage.setItem('rc_pointages', JSON.stringify(guFile)); } catch (e) { /* stockage indisponible */ } }
+function heureIci() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+// Les pointages pas encore partis passent devant ce que renvoie le serveur
+function guAppliquer() {
+  Object.keys(guFile).forEach(num => {
+    const e = equipesData.find(x => String(x.num) === num), f = guFile[num];
+    if (!e) return;
+    e.presence = f.p; e.heureArrivee = f.p === 'OUI' ? f.h : '';
+    if (f.nb) e.effectifs = f.nb;
+  });
+}
+
+function dessinerGuichet() {
+  const max = equipesData.reduce((m, e) => Math.max(m, Number(e.num) || 0), 0), n = Math.max(1, Math.ceil(max / TAILLE_GUICHET));
+  if (guichet >= n) guichet = 0;
+  const de = i => equipesData.filter(e => Math.floor(((Number(e.num) || 1) - 1) / TAILLE_GUICHET) === i);
+  document.getElementById('guChoix').innerHTML = Array.from({ length: n }, (_, i) => {
+    const reste = de(i).filter(e => e.presence !== 'OUI' && e.presence !== 'NON_VENU').length;
+    return '<button data-gu="' + i + '" aria-pressed="' + (i === guichet) + '">' + (i * TAILLE_GUICHET + 1) + ' à ' + Math.min(max, (i + 1) * TAILLE_GUICHET) + '<small>' + (reste ? reste + ' à venir' : 'complet') + '</small></button>';
+  }).join('');
+  const att = Object.keys(guFile).length;
+  document.getElementById('guAttente').innerHTML = att && guEchec ? '<div class="gu-reseau">Pas de réseau : ' + pluriel(att, 'pointage') + ' en attente dans ce téléphone. Continuez, l\'envoi reprendra tout seul.</div>' : '';
+  document.getElementById('guFiche').innerHTML = ficheGuichet(equipesData.find(e => String(e.num) === guNum));
+  document.getElementById('guTuiles').innerHTML = de(guichet).map(e =>
+    '<button class="' + (e.presence === 'OUI' ? 'oui' : e.presence === 'NON_VENU' ? 'abs' : '') + (guFile[e.num] ? ' file' : '') + (String(e.num) === guNum ? ' on' : '') + '" data-gn="' + esc(e.num) + '" aria-label="Équipe ' + esc(e.num) + ', ' + esc(e.nom) + (e.presence === 'OUI' ? ', arrivée' : '') + '"><b>' + esc(e.num) + '</b><span>' + esc(e.nom) + '</span></button>').join('') ||
+    '<div class="vide">Aucune équipe dans cette série.</div>';
+  const arr = equipesData.filter(e => e.presence === 'OUI');
+  document.getElementById('statsGuichet').innerHTML = [['Équipes arrivées', arr.length + ' / ' + equipesData.length], ['Élèves arrivés', arr.reduce((s, e) => s + (Number(e.effectifs) || 0), 0)]]
+    .map(x => '<div class="stat-card"><div class="stat-label">' + x[0] + '</div><div class="stat-val">' + x[1] + '</div></div>').join('');
+}
+
+// Où va l'équipe juste après la cérémonie. Renseigné par la répartition (onglet « Premiers ateliers »).
+function premierAtelier(e) {
+  const a = e.premierAtelier;
+  if (!a || !a.num) return '';
+  return '<div class="gu-prem">À dire au chef d\'équipe : après la cérémonie, allez à<strong>Atelier ' + esc(a.num) + (a.nom ? ', ' + esc(a.nom) : '') + '</strong>' + (a.change ? '<em>Changé depuis l\'impression : corriger l\'étiquette de la pochette.</em>' : '') + '</div>';
+}
+
+function ficheGuichet(e) {
+  if (!e) return '';
+  const n = esc(e.num), ok = e.presence === 'OUI', prevu = Number(e.effectifs) || 0;
+  return '<div class="gu-fiche' + (ok ? ' ok' : '') + '"><div class="gu-tete"><b>' + n + '</b><div><strong>' + esc(e.nom) + '</strong><span>' + esc(e.etab) + '</span></div></div>' +
+    (ok ? '<p class="gu-dire">Pointée' + (e.heureArrivee ? ' à ' + esc(e.heureArrivee) : '') + ', ' + pluriel(prevu, 'élève') + '.</p>' + premierAtelier(e) + '<div class="gu-bts"><button class="btn primary" data-gx="suite">Équipe suivante</button><button class="btn" data-gx="retour">Changer l\'effectif</button></div>'
+        : '<p class="gu-dire">« Combien êtes-vous aujourd\'hui ? » Touchez le nombre : l\'équipe est pointée.</p><div class="gu-nb">' + [3, 4, 5, 6, 7, 8, 9, 10].map(k => '<button data-gc="' + k + '"' + (k === prevu ? ' class="prevu"' : '') + '>' + k + '</button>').join('') + '</div><div class="gu-bts"><button class="btn" data-gx="autre">Autre nombre ou nom à corriger</button><button class="btn" data-gx="suite">Fermer</button></div>') + '</div>';
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-gu],[data-gn],[data-gc],[data-gx]');
+  if (!b) return;
+  const d = b.dataset, e = equipesData.find(x => String(x.num) === guNum);
+  if (d.gu) { guichet = Number(d.gu); guNum = ''; guGarder(); }
+  if (d.gn) guNum = d.gn;
+  if (d.gx === 'suite') guNum = '';
+  if (d.gx === 'autre') return selectionnerEquipe(guNum);
+  if (d.gx === 'retour' && e) { e.presence = 'NON'; }
+  if (d.gc && e) {
+    e.presence = 'OUI'; e.effectifs = Number(d.gc); e.heureArrivee = heureIci();
+    guFile[e.num] = { p: 'OUI', nb: e.effectifs, h: e.heureArrivee };
+    guGarder(); majBadge(); guEnvoyer();
+  }
+  dessinerGuichet();
+  if (d.gn) { const f = document.querySelector('.gu-fiche'); if (f) f.scrollIntoView({ block: 'nearest' }); }
+});
+
+async function guEnvoyer() {
+  const nums = Object.keys(guFile);
+  if (guEnvoi || !nums.length) return;
+  guEnvoi = true;
+  const lot = nums.slice(0, 20), effectifs = {}, copie = {};
+  lot.forEach(n => { effectifs[n] = guFile[n].nb; copie[n] = JSON.stringify(guFile[n]); });
+  try {
+    const res = await apiGet('saveAccueilGroupe&data=' + encodeURIComponent(JSON.stringify({ ids: lot, presence: 'OUI', effectifs })));
+    if (!res.success) throw new Error(res.message || 'enregistrement refusé');
+    lot.forEach(n => { if (guFile[n] && JSON.stringify(guFile[n]) === copie[n]) delete guFile[n]; });
+    guEchec = false;
+  } catch (err) { guEchec = true; }
+  guEnvoi = false; guGarder();
+  if (document.getElementById('panel-guichet').classList.contains('active')) dessinerGuichet();
+  if (Object.keys(guFile).length) setTimeout(guEnvoyer, guEchec ? 8000 : 50);
+}
+
+/* ---- Pointage par établissement ---- */
+function groupes() {
+  const m = new Map();
+  equipesData.forEach(e => {
+    const k = (e.etab || '').trim() || 'Sans établissement';
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(e);
+  });
+  return [...m].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+}
+
+function etatEtab(l) {
+  const arr = l.filter(e => e.presence === 'OUI').length;
+  const abs = l.filter(e => e.presence === 'NON_VENU').length;
+  return { arr, abs, reste: l.length - arr - abs, eleves: l.reduce((s, e) => s + (Number(e.effectifs) || 0), 0) };
+}
+
+function filtreEtab(b) {
+  etabFiltre = b.dataset.fe;
+  document.querySelectorAll('[data-fe]').forEach(x => x.classList.toggle('active', x === b));
+  dessinerEtabs();
+}
+
+function dessinerEtabs() {
+  const g = groupes(), q = sansAccent(document.getElementById('searchEtab').value.trim());
+  const complets = g.filter(([, l]) => etatEtab(l).reste === 0).length;
+  const arrivees = equipesData.filter(e => e.presence === 'OUI');
+  document.getElementById('statsEtab').innerHTML =
+    [['Établissements complets', complets + ' / ' + g.length], ['Équipes arrivées', arrivees.length + ' / ' + equipesData.length],
+     ['Élèves arrivés', arrivees.reduce((s, e) => s + (Number(e.effectifs) || 0), 0)]]
+    .map(x => '<div class="stat-card"><div class="stat-label">' + x[0] + '</div><div class="stat-val">' + x[1] + '</div></div>').join('');
+
+  const vus = g.filter(([nom, l]) => {
+    const reste = etatEtab(l).reste;
+    if (q) return sansAccent(nom).includes(q) || l.some(e => String(e.num) === q || sansAccent(e.nom).includes(q));
+    if (nom === etabOuvert) return true;
+    return etabFiltre === 'tous' || (etabFiltre === 'attendus' ? reste > 0 : reste === 0);
+  });
+  document.getElementById('listeEtab').innerHTML = vus.map(([nom, l]) => carteEtab(nom, l)).join('') ||
+    '<div class="vide">' + (q ? 'Aucun établissement ne correspond.' : etabFiltre === 'attendus' ? 'Tout le monde est pointé.' : 'Personne pour le moment.') + '</div>';
+}
+
+function carteEtab(nom, l) {
+  const s = etatEtab(l), ouvert = nom === etabOuvert, envoi = nom === etabEnvoi, k = esc(nom);
+  const sansNb = l.filter(e => !(Number(e.effectifs) > 0)).length;
+  const etat = s.reste === 0 ? 'fait' : s.arr || s.abs ? 'partiel' : '';
+  const heure = l.map(e => e.heureArrivee).filter(Boolean).sort()[0] || '';
+  const sous = [pluriel(l.length, 'équipe') + (s.eleves ? ', ' + pluriel(s.eleves, 'élève') : ''),
+    s.arr ? pluriel(s.arr, 'équipe') + (s.arr > 1 ? ' arrivées' : ' arrivée') + (heure ? ' à partir de ' + esc(heure) : '') : '',
+    s.abs ? pluriel(s.abs, 'équipe') + (s.abs > 1 ? ' absentes' : ' absente') : ''].filter(Boolean).join('. ');
+  return '<div class="et-card ' + etat + '"><div class="et-top"><div class="et-txt"><div class="et-nom">' + k + '</div><div class="et-sous">' + sous + '</div></div>' +
+    '<div class="et-act">' +
+    (s.reste ? '<button class="btn primary" data-a="tous" data-e="' + k + '"' + (envoi ? ' disabled' : '') + '>' + (envoi ? '<span class="spin"></span> Enregistrement' : s.arr ? 'Pointer les ' + s.reste + ' autres' : 'Tout est arrivé') + '</button>' : '') +
+    '<button class="btn" data-a="detail" data-e="' + k + '" aria-expanded="' + ouvert + '">' + (ouvert ? 'Fermer' : 'Absents, effectifs') + '</button></div></div>' +
+    (ouvert ? '<div class="et-det">' + l.map(ligneEquipe).join('') +
+      '<div class="et-pied"><button class="btn primary" data-a="detailOk" data-e="' + k + '"' + (envoi ? ' disabled' : '') + '>Enregistrer</button>' +
+      (s.arr || s.abs ? '<button class="btn" data-a="annuler" data-e="' + k + '">Remettre en attente</button>' : '') +
+      (sansNb ? '<span class="et-warn">Effectif à compléter : ' + pluriel(sansNb, 'équipe') + '</span>' : '') + '</div></div>' : '') + '</div>';
+}
+
+function ligneEquipe(e) {
+  const b = brouillon[e.num] || {}, p = b.p || e.presence || 'NON', nb = b.nb !== undefined ? b.nb : (Number(e.effectifs) || '');
+  return '<div class="et-eq"><b>' + esc(e.num) + '</b><div class="nm">' + esc(e.nom) + (isCD(e) ? ' <span class="badge-cd-sm">CD</span>' : '') + '</div>' +
+    '<input type="number" inputmode="numeric" min="0" max="50" data-nb="' + esc(e.num) + '" value="' + esc(nb) + '" aria-label="Élèves de l\'équipe ' + esc(e.num) + '">' +
+    '<select data-p="' + esc(e.num) + '" aria-label="Présence de l\'équipe ' + esc(e.num) + '">' +
+    [['OUI', 'Arrivée'], ['NON', 'En attente'], ['NON_VENU', 'Ne viendra pas']].map(o => '<option value="' + o[0] + '"' + (o[0] === p ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>';
+}
+
+// Un seul appel par état, toutes les équipes ensemble
+async function envoyerGroupe(nom, lots) {
+  etabEnvoi = nom; dessinerEtabs();
+  let faites = 0;
+  try {
+    for (const lot of lots) {
+      const res = await apiGet('saveAccueilGroupe&data=' + encodeURIComponent(JSON.stringify(lot)));
+      if (!res.success) throw new Error(res.message || 'enregistrement refusé');
+      faites += lot.ids.length;
+      lot.ids.forEach(num => {
+        const e = equipesData.find(x => x.num === num);
+        if (!e) return;
+        if (lot.presence === 'OUI' && e.presence !== 'OUI') e.heureArrivee = res.heure || e.heureArrivee;
+        if (lot.presence !== 'OUI') e.heureArrivee = '';
+        e.presence = lot.presence;
+        if (lot.effectifs && lot.effectifs[num] !== undefined) e.effectifs = lot.effectifs[num];
+        delete brouillon[num]; delete guFile[num];
+      });
+      guGarder();
+    }
+    etabEnvoi = '';
+    return faites;
+  } catch (err) {
+    etabEnvoi = '';
+    toast('Pas enregistré : ' + err.message + '. Réessayez.', 'err');
+    return 0;
+  } finally { majBadge(); dessinerEtabs(); }
+}
+
+document.addEventListener('input', ev => {
+  const d = ev.target.dataset || {};
+  if (d.nb) (brouillon[d.nb] = brouillon[d.nb] || {}).nb = ev.target.value;
+  if (d.p)  (brouillon[d.p]  = brouillon[d.p]  || {}).p  = ev.target.value;
+});
+
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  const nom = b.dataset.e, l = (groupes().find(x => x[0] === nom) || [nom, []])[1];
+  if (b.dataset.a === 'detail') {
+    if (etabOuvert === nom) { l.forEach(e => delete brouillon[e.num]); etabOuvert = ''; } else etabOuvert = nom;
+    return dessinerEtabs();
+  }
+  if (etabEnvoi) return toast('Un enregistrement est déjà en cours.', '');
+  if (b.dataset.a === 'tous') {
+    const ids = l.filter(e => e.presence !== 'OUI' && e.presence !== 'NON_VENU').map(e => e.num);
+    const n = await envoyerGroupe(nom, [{ ids, presence: 'OUI' }]);
+    if (n) toast(nom + ' : ' + pluriel(n, 'équipe') + (n > 1 ? ' pointées' : ' pointée'), 'ok');
+  }
+  if (b.dataset.a === 'detailOk') {
+    const lots = {};
+    l.forEach(e => {
+      const c = brouillon[e.num]; if (!c) return;
+      const p = c.p || e.presence || 'NON', lot = lots[p] = lots[p] || { ids: [], presence: p, effectifs: {} };
+      lot.ids.push(e.num);
+      if (c.nb !== undefined && c.nb !== '') lot.effectifs[e.num] = Math.max(0, Math.min(50, Math.round(Number(c.nb)) || 0));
+    });
+    if (!Object.keys(lots).length) return toast('Rien à enregistrer.', '');
+    const n = await envoyerGroupe(nom, Object.values(lots));
+    if (n) { etabOuvert = ''; dessinerEtabs(); toast(pluriel(n, 'équipe') + (n > 1 ? ' mises à jour' : ' mise à jour'), 'ok'); }
+  }
+  if (b.dataset.a === 'annuler') {
+    if (!confirm('Remettre toutes les équipes de ' + nom + ' en attente ?')) return;
+    const n = await envoyerGroupe(nom, [{ ids: l.map(e => e.num), presence: 'NON' }]);
+    if (n) toast('Remis en attente', 'ok');
+  }
+});
+
+// Liste papier, si le réseau tombe
+function imprimerListe() {
+  document.getElementById('impression').innerHTML = '<h1>Rallye Citoyen, pointage des équipes</h1>' + groupes().map(([nom, l]) =>
+    '<section><h2>' + esc(nom) + ' (' + pluriel(l.length, 'équipe') + ')</h2><table><thead><tr><th>N°</th><th>Équipe</th><th>Premier atelier</th><th>Élèves prévus</th><th>Élèves présents</th><th>Heure</th></tr></thead><tbody>' +
+    l.map(e => '<tr><td>' + esc(e.num) + '</td><td>' + esc(e.nom) + '</td><td>' + (e.premierAtelier && e.premierAtelier.num ? esc(e.premierAtelier.num) + (e.premierAtelier.nom ? ', ' + esc(e.premierAtelier.nom) : '') : '') + '</td><td>' + (Number(e.effectifs) || '') + '</td><td></td><td></td></tr>').join('') + '</tbody></table></section>').join('');
+  window.print();
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   chargerDonnees();
@@ -245,16 +586,17 @@ async function chargerDonnees(silent = false) {
   try {
     const data = await apiGet('getAccueilEquipes');
     equipesData = data.data || [];
+    guAppliquer();
 
     if (!silent) {
       const sel  = document.getElementById('selEquipe');
       const prev = sel.value;
-      sel.innerHTML = '<option value="">— Choisir une équipe —</option>';
+      sel.innerHTML = '<option value="">Choisir une équipe</option>';
       equipesData.forEach(e => {
         const o = document.createElement('option');
         o.value = e.num;
         const cdMark = isCD(e) ? ' [CD]' : '';
-        o.textContent = e.num + ' — ' + e.nom + cdMark + '  ·  ' + e.etab;
+        o.textContent = e.num + ' - ' + e.nom + cdMark + '  ·  ' + e.etab;
         if (e.presence === 'OUI')      o.style.color = 'var(--green)';
         if (e.presence === 'NON_VENU') o.style.color = 'var(--orange)';
         sel.appendChild(o);
@@ -264,6 +606,11 @@ async function chargerDonnees(silent = false) {
     }
 
     majBadge();
+    // On ne redessine pas pendant qu'une personne écrit dans la liste
+    const ae = document.activeElement;
+    if (!(ae && ae.closest && ae.closest('.et-det'))) dessinerEtabs();
+    dessinerGuichet();
+    guEnvoyer();
     if (document.getElementById('panel-recap').classList.contains('active')) {
       filtrerRecap(); majStats();
     }
@@ -304,13 +651,13 @@ function onEquipeChange(silent = false) {
 
   const cd = isCD(e);
   document.getElementById('equipeInfo').innerHTML = `
-    <div class="equipe-info-nom">${e.num} — ${e.nom}</div>
-    <div class="equipe-info-etab">${e.etab}</div>
+    <div class="equipe-info-nom">${esc(e.num)} - ${esc(e.nom)}</div>
+    <div class="equipe-info-etab">${esc(e.etab)}</div>
     <div class="info-badges">
-      ${cd ? '<span class="badge badge-cd">🎖 Classe de Défense : ' + e.classeDefense + '</span>' : '<span class="badge badge-eff">Équipe standard</span>'}
-      ${e.effectifs ? '<span class="badge badge-eff">' + e.effectifs + ' élèves</span>' : ''}
-      ${e.niveau ? '<span class="badge badge-niv">' + e.niveau + '</span>' : ''}
-      ${e.heureArrivee ? '<span class="badge badge-h">Arrivée ' + e.heureArrivee + '</span>' : ''}
+      ${cd ? '<span class="badge badge-cd">🎖 Classe de Défense : ' + esc(e.classeDefense) + '</span>' : '<span class="badge badge-eff">Équipe standard</span>'}
+      ${e.effectifs ? '<span class="badge badge-eff">' + esc(e.effectifs) + ' élèves</span>' : ''}
+      ${e.niveau ? '<span class="badge badge-niv">' + esc(e.niveau) + '</span>' : ''}
+      ${e.heureArrivee ? '<span class="badge badge-h">Arrivée ' + esc(e.heureArrivee) + '</span>' : ''}
     </div>`;
 }
 
@@ -451,12 +798,12 @@ function filtrerRecap() {
     const chip = e.presence === 'OUI' ? '<span class="chip-oui">✓ Arrivée</span>' :
                  e.presence === 'NON_VENU' ? '<span class="chip-abs">✗ Absente</span>' :
                  '<span class="chip-non">⏳ Attente</span>';
-    h += `<tr onclick="selectionnerEquipe('${e.num}')">
-      <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy)">${e.num}</span></td>
-      <td><div style="font-weight:600">${e.nom}</div><div style="color:var(--text3);font-size:11px">${e.etab}</div></td>
-      <td>${cd ? '<span class="badge-cd-sm">🎖 ' + e.classeDefense + '</span>' : '<span style="color:var(--text3);font-size:11px">—</span>'}</td>
+    h += `<tr data-num="${esc(e.num)}" onclick="selectionnerEquipe(this.dataset.num)">
+      <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy)">${esc(e.num)}</span></td>
+      <td><div style="font-weight:600">${esc(e.nom)}</div><div style="color:var(--text3);font-size:11px">${esc(e.etab)}</div></td>
+      <td>${cd ? '<span class="badge-cd-sm">🎖 ' + esc(e.classeDefense) + '</span>' : '<span style="color:var(--text3);font-size:11px">-</span>'}</td>
       <td>${chip}</td>
-      <td style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${e.heureArrivee || '—'}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${esc(e.heureArrivee) || '-'}</td>
     </tr>`;
   });
   h += '</tbody></table>';

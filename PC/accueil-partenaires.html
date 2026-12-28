@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Accueil Partenaires — Rallye Citoyen 2026</title>
+<title>Accueil des partenaires - Rallye Citoyen</title>
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <style>
@@ -97,7 +97,24 @@
   .stat-val.green{color:var(--green);}
   .stat-val.gold{color:var(--gold);}
 
-  /* TOAST & LOADING */
+  /* POINTAGE EN UN GESTE */
+  .pa{display:grid;grid-template-columns:52px minmax(0,1fr) 92px 170px;gap:12px;align-items:center;background:var(--white);border:1px solid var(--border);border-left:5px solid var(--border2);border-radius:12px;padding:12px 16px;margin-bottom:8px;}
+  .pa.ok{border-left-color:var(--green);}
+  .pa>b{font-family:'IBM Plex Mono',monospace;font-size:19px;color:var(--navy);}
+  .pa .nm{font-weight:700;font-size:16px;line-height:1.25;overflow-wrap:anywhere;}
+  .pa small{display:block;font-size:13px;color:var(--text2);margin-top:2px;}
+  .pa label{font-size:12px;color:var(--text2);}
+  .pa input{width:100%;min-height:44px;padding:8px 10px;background:var(--bg);border:1.5px solid var(--border2);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:16px;color:var(--text);}
+  .pa .btn{min-height:46px;font-size:15px;justify-content:center;width:100%;}
+  .pa input:focus,.btn:focus-visible,.search-wrap input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
+  .vide{padding:36px;text-align:center;color:var(--text3);font-style:italic;}
+  #impression{display:none;}
+  .filter-btn,.tab{color:var(--text2);}.filter-btn{min-height:40px;}.filter-btn.active{color:var(--white);}.tab.active{color:var(--navy);}.stat-label{color:var(--text2);}
+  @media(max-width:560px){.search-wrap{flex-basis:100%;}.nav-info span{display:none;}}
+  @media(max-width:560px){main{padding:14px 12px 60px;}nav{padding:0 8px;}.pa{grid-template-columns:44px minmax(0,1fr);}.pa>.nb{grid-column:1;grid-row:2;width:64px;}.pa>.btn{grid-column:2;grid-row:2;align-self:end;margin-left:28px;width:auto;}}
+  @media print{body>*:not(#impression){display:none!important;}#impression{display:block;color:#000;}#impression h1{font-size:15pt;margin-bottom:8pt;}#impression td,#impression th{border:1px solid #888;padding:3pt 5pt;font-size:10.5pt;color:#000;}}
+
+  /* TOAST ET CHARGEMENT */
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--navy);color:white;padding:11px 22px;border-radius:30px;font-family:'IBM Plex Mono',monospace;font-size:12px;z-index:999;transition:transform .25s ease;letter-spacing:.04em;box-shadow:0 8px 30px rgba(26,39,68,0.25);white-space:nowrap;}
   .toast.on{transform:translateX(-50%) translateY(0);}
   .toast.ok{background:var(--green);}
@@ -121,13 +138,13 @@
 
 <div class="nav-wrap">
   <nav>
-    <div class="tab active" id="tab-accueil" onclick="showTab('accueil')">Accueil</div>
+    <div class="tab active" id="tab-accueil" onclick="showTab('accueil');dessinerListe()">Pointage</div>
     <div class="tab" id="tab-recap" onclick="showTabRecap()">
       Récapitulatif <span class="n" id="badgeArrivees">0</span>
     </div>
     <div class="nav-spacer"></div>
     <div class="nav-info">
-      <span id="lastUpdate">—</span>
+      <span id="lastUpdate"></span>
       <button class="btn-refresh" onclick="chargerDonnees()">↻</button>
     </div>
   </nav>
@@ -135,48 +152,19 @@
 
 <main>
 
-  <!-- ═══ ACCUEIL ═══ -->
+  <!-- POINTAGE -->
   <div class="panel active" id="panel-accueil">
-
-    <div class="section">
-      <div class="section-head">Sélection du partenaire / atelier</div>
-      <div class="section-body">
-        <div class="select-wrap">
-          <select id="selEquipe" onchange="onEquipeChange()">
-            <option value="">— Choisir un atelier —</option>
-          </select>
-        </div>
+    <div class="stats-bar" id="statsPointage"></div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="searchPart" placeholder="Partenaire ou numéro d'atelier" aria-label="Rechercher" oninput="dessinerListe()">
       </div>
+      <button class="filter-btn active" data-fp="attendus" onclick="filtreListe(this)">Attendus</button>
+      <button class="filter-btn" data-fp="arrives" onclick="filtreListe(this)">Arrivés</button>
+      <button class="filter-btn" data-fp="tous" onclick="filtreListe(this)">Tous</button>
+      <button class="filter-btn" onclick="imprimerListe()">Imprimer la liste</button>
     </div>
-
-    <div id="formAccueil" style="display:none">
-      <div class="section">
-        <div class="section-head">Statut d'arrivée</div>
-        <div class="section-body">
-          <div class="toggle-arrivee">
-            <button class="toggle-btn non" id="btnNon" onclick="setArrivee(false)">✕ Pas encore arrivé</button>
-            <button class="toggle-btn" id="btnOui" onclick="setArrivee(true)">✓ Arrivé</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-head">Informations</div>
-        <div class="section-body">
-          <div class="field-wrap">
-            <div class="field-label">Nombre de personnes</div>
-            <input type="number" class="input-field" id="nbPersonnes" min="0" max="50" placeholder="0" style="max-width:160px;">
-          </div>
-
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn primary" id="btnSave" onclick="enregistrer()">✓ Enregistrer</button>
-        <button class="btn" onclick="annuler()">↺ Annuler</button>
-      </div>
-    </div>
-
+    <div id="listePart"></div>
   </div>
 
   <!-- ═══ RÉCAPITULATIF ═══ -->
@@ -192,7 +180,7 @@
       <button class="filter-btn" id="filter-arrivees" onclick="setFilter('arrivees')">✓ Arrivés</button>
       <button class="filter-btn" id="filter-attente" onclick="setFilter('attente')">⏳ En attente</button>
       
-      <span class="stat-pill" id="statRecap">— équipes</span>
+      <span class="stat-pill" id="statRecap"></span>
     </div>
 
     <div class="tbl-wrap">
@@ -204,11 +192,14 @@
 
 </main>
 
-<div class="toast" id="toast"></div>
+<div id="impression"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 let equipesData  = [];
-let arriveeState = false;
+let listeFiltre  = 'attendus';
+let envoiNum     = '';        // atelier en cours d'enregistrement
+const saisieNb   = {};        // nombres tapés, pas encore enregistrés
 let currentFilter = 'tous';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -230,23 +221,12 @@ async function chargerDonnees(silent = false) {
       }
     }
 
-    if (!silent) {
-      const sel  = document.getElementById('selEquipe');
-      const prev = sel.value;
-      sel.innerHTML = '<option value="">— Choisir un atelier —</option>';
-      equipesData.forEach(e => {
-        const o = document.createElement('option');
-        o.value = e.num;
-        const cd = e.classeDefense && e.classeDefense.toString().trim().toLowerCase() !== '' && e.classeDefense.toString().trim().toLowerCase() !== 'non' ? ' [CD]' : '';
-        o.textContent = e.num + ' — ' + e.nom;
-        if (e.presence) o.style.color = 'var(--green)';
-        sel.appendChild(o);
-      });
-      if (prev) sel.value = prev;
-      document.getElementById('loadingOverlay').classList.add('hidden');
-    }
+    if (!silent) document.getElementById('loadingOverlay').classList.add('hidden');
 
     majBadge();
+    // On ne redessine pas pendant qu'une personne écrit dans la liste
+    const ae = document.activeElement;
+    if (!(ae && ae.closest && ae.closest('.pa'))) dessinerListe();
     if (document.getElementById('panel-recap').classList.contains('active')) {
       filtrerRecap();
       majStats();
@@ -265,86 +245,80 @@ async function chargerDonnees(silent = false) {
   }
 }
 
-function onEquipeChange() {
-  const num = document.getElementById('selEquipe').value;
-  const form = document.getElementById('formAccueil');
-  if (!num) { form.style.display = 'none'; return; }
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function sansAccent(v) { return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 
-  const eq = equipesData.find(e => e.num === num);
-  form.style.display = 'block';
-
-  arriveeState = eq ? eq.presence : false;
-  majToggle();
-
-  document.getElementById('nbPersonnes').value = eq && eq.nombre > 0 ? eq.nombre : '';
-  document.getElementById('infoNom').textContent = eq ? (eq.num + ' — ' + eq.nom) : '—';
-  document.getElementById('nomContact').value  = eq ? eq.nomContact : '';
+function filtreListe(b) {
+  listeFiltre = b.dataset.fp;
+  document.querySelectorAll('[data-fp]').forEach(x => x.classList.toggle('active', x === b));
+  dessinerListe();
 }
 
-function setArrivee(val) {
-  arriveeState = val;
-  majToggle();
+function dessinerListe() {
+  const q = sansAccent(document.getElementById('searchPart').value.trim());
+  const la = equipesData.filter(e => e.presence);
+  document.getElementById('statsPointage').innerHTML =
+    [['Partenaires arrivés', la.length + ' / ' + equipesData.length], ['Encore attendus', equipesData.length - la.length], ['Personnes arrivées', la.reduce((s, e) => s + (Number(e.nombre) || 0), 0)]]
+    .map(x => '<div class="stat-card"><div class="stat-label">' + x[0] + '</div><div class="stat-val">' + x[1] + '</div></div>').join('');
+  const vus = equipesData.filter(e => q ? String(e.num) === q || sansAccent(e.nom).includes(q) || sansAccent(e.etab).includes(q)
+    : listeFiltre === 'tous' || (listeFiltre === 'arrives') === !!e.presence);
+  document.getElementById('listePart').innerHTML = vus.map(lignePart).join('') ||
+    '<div class="vide">' + (q ? 'Aucun partenaire ne correspond.' : listeFiltre === 'attendus' ? 'Tous les partenaires sont arrivés.' : 'Personne pour le moment.') + '</div>';
 }
 
-function majToggle() {
-  const btnOui = document.getElementById('btnOui');
-  const btnNon = document.getElementById('btnNon');
-  if (arriveeState) {
-    btnOui.className = 'toggle-btn oui';
-    btnNon.className = 'toggle-btn non';
-  } else {
-    btnOui.className = 'toggle-btn';
-    btnNon.className = 'toggle-btn non';
+function lignePart(e) {
+  const n = esc(e.num), nb = saisieNb[e.num] !== undefined ? saisieNb[e.num] : (Number(e.nombre) || ''), envoi = envoiNum === e.num;
+  return '<div class="pa' + (e.presence ? ' ok' : '') + '"><b>' + n + '</b><div><div class="nm">' + esc(e.nom) + '</div>' +
+    (e.etab ? '<small>' + esc(e.etab) + '</small>' : '') + (e.presence ? '<small>Arrivé' + (e.horodatage ? ' à ' + esc(e.horodatage) : '') + '</small>' : '') + '</div>' +
+    '<label class="nb">Personnes<input type="number" inputmode="numeric" min="0" max="50" data-nbp="' + n + '" value="' + esc(nb) + '"></label>' +
+    '<button class="btn' + (e.presence ? '' : ' primary') + '" data-pa="' + n + '"' + (envoi ? ' disabled' : '') + '>' + (envoi ? 'Enregistrement' : !e.presence ? 'Arrivé' : saisieNb[e.num] !== undefined ? 'Enregistrer' : 'Annuler') + '</button></div>';
+}
+
+document.addEventListener('input', ev => {
+  const n = ev.target.dataset && ev.target.dataset.nbp;
+  if (!n) return;
+  saisieNb[n] = ev.target.value;
+  const e = equipesData.find(x => String(x.num) === n), b = document.querySelector('[data-pa="' + CSS.escape(n) + '"]');
+  if (e && e.presence && b) b.textContent = 'Enregistrer';
+});
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-pa]');
+  if (!b || b.disabled) return;
+  const e = equipesData.find(x => String(x.num) === b.dataset.pa);
+  if (!e) return;
+  if (envoiNum) return toast('Un enregistrement est déjà en cours.', '');
+  if (e.presence && saisieNb[e.num] === undefined) {
+    if (!confirm('Annuler l\'arrivée de ' + e.nom + ' ?')) return;
+    return enregistrer(e, false);
   }
-}
+  enregistrer(e, true);
+});
 
-async function enregistrer() {
-  const num = document.getElementById('selEquipe').value;
-  if (!num) return;
-
-  const btn = document.getElementById('btnSave');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spin"></span> Enregistrement…';
-
+async function enregistrer(e, presence) {
+  const tape = saisieNb[e.num];
+  const nombre = Math.max(0, Math.min(50, Math.round(Number(tape !== undefined ? tape : e.nombre)) || 0));
+  envoiNum = e.num; dessinerListe();
   try {
-    const payload = {
-      id:          num,
-      presence:    arriveeState,
-      nombre:      Number(document.getElementById('nbPersonnes').value) || 0,
-      nomContact:  ''
-    };
-    const data = encodeURIComponent(JSON.stringify(payload));
-    const res  = await apiGet('saveAccueilPartenaire&data=' + data);
-
-    btn.disabled = false;
-    btn.innerHTML = '✓ Enregistrer';
-
-    if (res.success) {
-      // Mettre à jour localement
-      const idx = equipesData.findIndex(e => e.num === num);
-      if (idx >= 0) {
-        equipesData[idx].arrive      = arriveeState;
-        equipesData[idx].nbPersonnes = payload.nbPersonnes;
-        equipesData[idx].nomContact  = payload.nomContact;
-      }
-      toast(arriveeState ? '✓ Partenaire ' + num + ' marqué arrivé' : '✓ Mis à jour', 'ok');
-      majBadge();
-      // Mettre à jour la couleur dans le select
-      const opt = document.querySelector('#selEquipe option[value="' + num + '"]');
-      if (opt) opt.style.color = arriveeState ? 'var(--green)' : '';
-    } else {
-      toast('Erreur : ' + res.message, 'err');
-    }
-  } catch(e) {
-    btn.disabled = false;
-    btn.innerHTML = '✓ Enregistrer';
-    toast('Erreur réseau : ' + e.message, 'err');
-  }
+    const res = await apiGet('saveAccueilPartenaire&data=' + encodeURIComponent(JSON.stringify({ id: e.num, presence, nombre, nomContact: e.nomContact || '' })));
+    if (!res.success) throw new Error(res.message || 'enregistrement refusé');
+    if (presence && !e.presence) { const d = new Date(); e.horodatage = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+    if (!presence) e.horodatage = '';
+    e.presence = presence; e.nombre = nombre;
+    delete saisieNb[e.num];
+    toast(presence ? e.nom + ' est arrivé' : 'Arrivée annulée', 'ok');
+  } catch (err) {
+    toast('Pas enregistré : ' + err.message + '. Réessayez.', 'err');
+  } finally { envoiNum = ''; majBadge(); dessinerListe(); }
 }
 
-function annuler() {
-  document.getElementById('selEquipe').value = '';
-  document.getElementById('formAccueil').style.display = 'none';
+// Liste papier, si le réseau tombe
+function imprimerListe() {
+  document.getElementById('impression').innerHTML = '<h1>Rallye Citoyen, pointage des partenaires</h1><table><thead><tr><th>N°</th><th>Partenaire</th><th>Personnes</th><th>Heure</th></tr></thead><tbody>' +
+    equipesData.map(e => '<tr><td>' + esc(e.num) + '</td><td>' + esc(e.nom) + '</td><td></td><td></td></tr>').join('') + '</tbody></table>';
+  window.print();
 }
 
 function majBadge() {
@@ -389,7 +363,7 @@ function setFilter(f) {
 function filtrerRecap() {
   const search = document.getElementById('searchRecap').value.toLowerCase();
   let data = equipesData.filter(e => {
-    const matchSearch = !search || e.num.includes(search) || e.nom.toLowerCase().includes(search) || e.etab.toLowerCase().includes(search);
+    const matchSearch = !search || e.num.includes(search) || (e.nom || '').toLowerCase().includes(search) || (e.etab || '').toLowerCase().includes(search);
     const isCD = e.classeDefense && e.classeDefense.toString().trim().toLowerCase() !== '' && e.classeDefense.toString().trim().toLowerCase() !== 'non';
     const matchFilter =
       currentFilter === 'tous' ? true :
@@ -399,7 +373,7 @@ function filtrerRecap() {
     return matchSearch && matchFilter;
   });
 
-  document.getElementById('statRecap').textContent = data.length + ' équipe' + (data.length > 1 ? 's' : '');
+  document.getElementById('statRecap').textContent = data.length + ' partenaire' + (data.length > 1 ? 's' : '');
   document.getElementById('cntRecap').textContent = data.length;
   renderRecap(data);
   majStats();
@@ -407,26 +381,26 @@ function filtrerRecap() {
 
 function renderRecap(data) {
   if (!data.length) {
-    document.getElementById('bodyRecap').innerHTML = '<div style="padding:36px;text-align:center;color:var(--text3);font-style:italic">Aucune équipe trouvée.</div>';
+    document.getElementById('bodyRecap').innerHTML = '<div style="padding:36px;text-align:center;color:var(--text3);font-style:italic">Aucun partenaire trouvé.</div>';
     return;
   }
 
   let h = `<table><thead><tr>
-    <th>Équipe</th><th>Statut</th><th>Nb personnes</th><th>Contact</th><th>Heure</th>
+    <th>Partenaire</th><th>Statut</th><th>Personnes</th><th>Heure</th>
   </tr></thead><tbody>`;
 
   data.forEach(e => {
     h += `<tr>
       <td>
         <div style="display:flex;align-items:center;gap:6px">
-          <span class="eq-num">${e.num}</span>
+          <span class="eq-num">${esc(e.num)}</span>
         </div>
-        <div class="eq-nom">${e.nom}</div>
-        <div class="eq-etab">${e.etab}</div>
+        <div class="eq-nom">${esc(e.nom)}</div>
+        <div class="eq-etab">${esc(e.etab)}</div>
       </td>
       <td>${e.presence ? '<span class="badge-oui">✓ Arrivé</span>' : '<span class="badge-non">⏳ En attente</span>'}</td>
-      <td style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;color:var(--navy)">${e.presence && e.nombre > 0 ? e.nombre : '—'}</td>
-      <td style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${e.horodatage || '—'}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;color:var(--navy)">${e.presence && e.nombre > 0 ? esc(e.nombre) : '-'}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${esc(e.horodatage) || '-'}</td>
     </tr>`;
   });
 

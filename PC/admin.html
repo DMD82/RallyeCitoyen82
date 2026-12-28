@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administration — Rallye Citoyen 2026</title>
+<title>Administration - Rallye Citoyen</title>
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <style>
@@ -52,6 +52,11 @@
   .btn.danger{border-color:#e0c0c0;color:var(--red);}
   .btn.danger:hover{background:var(--red-lt);}
   .btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;}
+  .etat-notes{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:6px 18px 16px;box-shadow:0 2px 8px var(--shadow);}
+  .etat-l{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 16px;padding:11px 0;border-bottom:1px solid var(--border);font-size:15px;}
+  .etat-l span{overflow-wrap:anywhere;}
+  .etat-notes .btn{margin-top:14px;min-height:44px;}
+  @media(max-width:560px){.etat-l{grid-template-columns:1fr;}}
   .log-wrap{background:#0e0f11;border-radius:12px;padding:14px 16px;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5ecf8a;min-height:60px;max-height:200px;overflow-y:auto;line-height:1.6;}
   .log-entry.err{color:#e07070;}
   .log-entry.info{color:#8a90a8;}
@@ -69,7 +74,7 @@
   <div class="login-card">
     <img src="../LogoRC2026.png" class="login-logo" alt="" onerror="this.style.display='none'">
     <div class="login-title">Administration</div>
-    <div class="login-sub">Accès restreint · Rallye Citoyen 2026</div>
+    <div class="login-sub">Accès restreint · Rallye Citoyen</div>
     <div style="position:relative;">
       <input type="password" class="login-input" id="loginMdp"
         placeholder="Mot de passe"
@@ -98,6 +103,18 @@
   </div>
 
   <main>
+    <div class="admin-section">
+      <div class="admin-section-title">État des notes</div>
+      <div class="etat-notes" id="etatNotes" aria-live="polite">
+        <div class="etat-l"><b>Résultats</b><span id="enFige">Lecture en cours</span></div>
+        <div class="etat-l"><b>Dernier calcul</b><span id="etatTraitement"></span></div>
+        <div class="etat-l"><b>Ateliers sans aucune note</b><span id="enSans"></span></div>
+        <div class="etat-l"><b>Réponses illisibles</b><span id="enIllis"></span></div>
+        <div class="etat-l"><b>Notes corrigées</b><span id="enCorr"></span></div>
+        <button class="btn" onclick="verifierEtatNotation()">Actualiser</button>
+      </div>
+    </div>
+
     <div class="admin-section">
       <div class="admin-section-title">⚙️ Traitement des données</div>
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--text2);line-height:1.5;">
@@ -246,6 +263,7 @@ function seConnecter() {
   err.textContent = '';
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminContent').classList.add('visible');
+  verifierEtatNotation();
   log('Mot de passe enregistré pour cette page. Le serveur le vérifie à chaque action.', 'info');
 }
 
@@ -336,6 +354,7 @@ async function lancerTraitementComplet() {
   } finally {
     btn.disabled = false;
     btn.innerHTML = '▶ Tout lancer';
+    verifierEtatNotation();
   }
 }
 
@@ -409,28 +428,19 @@ async function lancerTraitementNotation() {
 
 async function verifierEtatNotation() {
   if (!authenticated) return;
-  if (typeof API_NOTATION_URL === 'undefined' || API_NOTATION_URL === 'REMPLACER_PAR_URL_WEB_APP_NOTATION') {
-    document.getElementById('etatTraitement').textContent = '⚠️ API_NOTATION_URL non configurée dans config.js';
-    return;
-  }
+  const mettre = (id, texte, couleur) => { const el = document.getElementById(id); el.textContent = texte; el.style.color = couleur || ''; };
+  const liste  = v => Array.isArray(v) ? v.map(x => typeof x === 'object' && x ? (x.num || x.atelier || JSON.stringify(x)) : x) : [];
   try {
-    const url  = API_NOTATION_URL + '?action=etatTraitement';
-    const res  = await fetch(url);
-    const json = await res.json();
-    const el   = document.getElementById('etatTraitement');
-    if (json.enCours) {
-      el.textContent = '🔄 Traitement en cours…';
-      el.style.color = 'var(--gold)';
-    } else if (json.derniereMaj) {
-      const d = new Date(json.derniereMaj);
-      el.textContent = '✅ Dernière MAJ : ' + d.toLocaleTimeString('fr-FR');
-      el.style.color = 'var(--green)';
-    } else {
-      el.textContent = '⚠️ Aucun traitement effectué.';
-      el.style.color = 'var(--text3)';
-    }
-  } catch(e) {
-    document.getElementById('etatTraitement').textContent = '❌ ' + e.message;
+    const res = await fetch(API_NOTATION_URL + '?action=etatTraitement');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json(), sans = liste(j.sansNote), ill = liste(j.illisibles);
+    mettre('enFige', j.fige ? 'Figés : aucun calcul ne peut les changer. Pour la nouvelle édition, ouvrez le menu Édition du classeur.' : 'Ouverts : les notes sont importées et calculées.', j.fige ? 'var(--gold)' : 'var(--green)');
+    mettre('etatTraitement', j.enCours ? 'En cours' : j.derniereMaj ? new Date(j.derniereMaj).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }) : 'Jamais');
+    mettre('enSans', sans.length ? sans.join(', ') : j.fige ? 'Non suivi tant que les résultats sont figés' : 'Aucun', sans.length ? 'var(--red)' : '');
+    mettre('enIllis', ill.length ? 'Ateliers ' + ill.join(', ') + '. Leurs anciennes notes sont gardées.' : 'Aucune', ill.length ? 'var(--red)' : '');
+    mettre('enCorr', Number(j.corrections) ? j.corrections + ' (onglet Corrections de notes)' : 'Aucune');
+  } catch (e) {
+    mettre('enFige', 'Lecture impossible : ' + e.message, 'var(--red)');
   }
 }
 

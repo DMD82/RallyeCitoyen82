@@ -193,6 +193,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 let classementData = null;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -256,8 +259,8 @@ function renderPodium() {
         <td><span class="medaille">${medalles[i] || ''}</span></td>
         <td>
           <span class="eq-num">${e.num}</span>
-          <div class="eq-nom">${e.nom}</div>
-          <div class="eq-etab">${e.etab}</div>
+          <div class="eq-nom">${esc(e.nom)}</div>
+          <div class="eq-etab">${esc(e.etab)}</div>
         </td>
         <td><span class="pond-chip ${chipCls[i] || ''}">${e.notePonderee}</span></td>
         <td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--text2)">${e.totalGlobal}</td>
@@ -284,8 +287,8 @@ function renderPodium() {
         <td><span class="medaille">${medalles[i] || ''}</span></td>
         <td>
           <div class="eq-num">${e.num}</div>
-          <div class="eq-nom">${e.nom}</div>
-          <div class="eq-etab">${e.etab}</div>
+          <div class="eq-nom">${esc(e.nom)}</div>
+          <div class="eq-etab">${esc(e.etab)}</div>
         </td>
         <td><span class="pond-chip ${i===0?'or':i===1?'argent':'bronze'}">${e.notePonderee}</span></td>
         <td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--text2)">${e.totalGlobal}</td>
@@ -336,8 +339,8 @@ function renderTopTable(data, scoreCol, isComport) {
           <span class="eq-num">${e.num}</span>
           ${estCD ? `<span class="cd-badge">CD</span>` : ''}
         </div>
-        <div class="eq-nom">${e.nom}</div>
-        <div class="eq-etab">${e.etab}</div>
+        <div class="eq-nom">${esc(e.nom)}</div>
+        <div class="eq-etab">${esc(e.etab)}</div>
       </td>
       <td>
         ${isComport
@@ -413,8 +416,8 @@ function renderComplet(data) {
           <span class="eq-num">${e.num}</span>
           ${estCD ? `<span class="cd-badge">CD</span>` : ''}
         </div>
-        <div class="eq-nom">${e.nom}</div>
-        <div class="eq-etab">${e.etab}</div>
+        <div class="eq-nom">${esc(e.nom)}</div>
+        <div class="eq-etab">${esc(e.etab)}</div>
       </td>
       <td><span class="pond-chip ${e.rang===1?'or':e.rang===2?'argent':e.rang===3?'bronze':''}">${e.notePonderee}</span></td>
       <td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--text2)">${e.totalGlobal || '—'}</td>

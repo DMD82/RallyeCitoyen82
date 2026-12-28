@@ -275,6 +275,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 let ateliersData   = [];
 let sortComptage   = 'num';
 let sortDetail     = 'num';
@@ -370,7 +373,7 @@ function renderAteliers(data) {
           <span class="toggle-icon" id="icon-${id}">▶</span>
           <div>
             <div class="atelier-num">Atelier ${a.numAtelier}</div>
-            <div class="atelier-nom">${a.nomAtelier}</div>
+            <div class="atelier-nom">${esc(a.nomAtelier)}</div>
           </div>
         </div>
       </td>
@@ -401,8 +404,8 @@ function renderAteliers(data) {
       const noteCls = e.note >= 7 ? 'high' : e.note >= 4 ? 'medium' : 'low';
       detail += `<tr>
         <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy)">${e.num}</span></td>
-        <td>${e.nom || '—'}</td>
-        <td style="color:var(--text3);font-size:11px">${e.etab || '—'}</td>
+        <td>${esc(e.nom) || '—'}</td>
+        <td style="color:var(--text3);font-size:11px">${esc(e.etab) || '—'}</td>
         <td style="text-align:center">
           <div class="note-bar-wrap" style="justify-content:center">
             <span class="note-val">${e.note}</span>
@@ -540,8 +543,8 @@ function renderEquipes(data) {
           <span class="toggle-icon" id="icon-${id}">▶</span>
           <div>
             <div class="atelier-num">${e.num}</div>
-            <div class="atelier-nom">${e.nom || '—'}</div>
-            <div style="font-size:11px;color:var(--text3)">${e.etab || ''}</div>
+            <div class="atelier-nom">${esc(e.nom) || '—'}</div>
+            <div style="font-size:11px;color:var(--text3)">${esc(e.etab) || ''}</div>
           </div>
         </div>
       </td>
@@ -575,7 +578,7 @@ function renderEquipes(data) {
       const noteCls = a.note >= 7 ? 'high' : a.note >= 4 ? 'medium' : 'low';
       h += `<tr>
         <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy)">${a.numAtelier}</span></td>
-        <td>${a.nomAtelier || '—'}</td>
+        <td>${esc(a.nomAtelier) || '—'}</td>
         <td style="text-align:center">
           <div class="note-bar-wrap" style="justify-content:center">
             <span class="note-val">${a.note}</span>
