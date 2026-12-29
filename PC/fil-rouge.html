@@ -666,7 +666,7 @@ function esc(v) {
 // Le corrigé n'est pas dans cette page : le serveur l'envoie après le code du PC.
 let REP_OFF = [];
 
-const FEUILLETS = [
+let FEUILLETS = [
   { id:1, label:"Feuillet I — Soigner",            cls:"f1", qs:["Geneviève de Galard à Diên Biên Phu","Valérie André — double spécialité","Caducée — domaine d'utilisation","Fondateur de la Croix-Rouge","Position PLS","Lettre S en alphabet OTAN"] },
   { id:2, label:"Feuillet II — Secourir",           cls:"f2", qs:["Bataille commémorée en 2026 (110 ans)","Numéro d'urgence européen","Mission NE faisant PAS partie du SDIS","Réaction face à un email de phishing","Qui peut utiliser un DAE ?","Sanction douanière — liquide non déclaré"] },
   { id:3, label:"Feuillet III — Servir",            cls:"f3", qs:["Légion d'Honneur — qui peut la recevoir ?","JDC — affirmation vraie","Bleuet de France — occasions","Rôle d'un porte-drapeau","Citoyens engagés volontairement dans les armées","Verdun 1916 — nombre de victimes"] },
@@ -687,12 +687,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function buildFeuillets() {
   const wrap = document.getElementById('feuillets');
+  wrap.replaceChildren();
   FEUILLETS.forEach(f => {
     const d = document.createElement('div');
     d.className = 'feuillet';
     d.innerHTML = `
       <div class="feuillet-head ${f.cls}">
-        <span class="feuillet-label">${f.label}</span>
+        <span class="feuillet-label">${esc(f.label)}</span>
         <span class="feuillet-score" id="cnt${f.id}">0 / 6</span>
       </div>
       <div class="feuillet-body" id="grid${f.id}"></div>`;
@@ -706,7 +707,7 @@ function buildFeuillets() {
       r.innerHTML = `
         <div class="q-id">Q${String(q).padStart(2,'0')}</div>
         <div class="q-body">
-          <div class="q-text">${txt}</div>
+          <div class="q-text">${esc(txt)}</div>
           <div class="q-btns">
             ${['A','B','C'].map(l => `
               <button class="cbtn" data-q="${q}" data-f="${f.cls}" data-v="${l}"
@@ -728,6 +729,11 @@ async function chargerDonnees(silent = false) {
 
     equipesData = data.equipes || [];
     if (Array.isArray(data.corrige)) REP_OFF = data.corrige;
+    // Questions envoyées par Organisation ; sinon celles écrites dans la page
+    if (!silent && Array.isArray(data.feuillets) && data.feuillets.length === 5) {
+      FEUILLETS = data.feuillets.map((f, i) => ({ id: i + 1, cls: 'f' + (i + 1), label: 'Feuillet ' + ['I', 'II', 'III', 'IV', 'V'][i] + (f.theme ? ' - ' + f.theme : ''), qs: f.questions }));
+      buildFeuillets();
+    }
     saisiesData = {};
     // Une équipe est "saisie" seulement si elle a au moins une réponse renseignée
     (data.saisies || []).forEach(s => {
@@ -1004,7 +1010,7 @@ function detail(num) {
 
   FEUILLETS.forEach(f => {
     h += `<div class="detail-feuillet">
-      <div class="detail-f-label ${f.cls}">${f.label}</div>
+      <div class="detail-f-label ${f.cls}">${esc(f.label)}</div>
       <div class="detail-qs">`;
     for (let i = 1; i <= 6; i++) {
       const q   = (f.id-1)*6+i;
@@ -1199,7 +1205,7 @@ function buildCorrige() {
   FEUILLETS.forEach((f, fi) => {
     h += `<div class="feuillet">
       <div class="feuillet-head ${f.cls}">
-        <span class="feuillet-label">${f.label}</span>
+        <span class="feuillet-label">${esc(f.label)}</span>
         <span class="feuillet-score">${f.qs.length} / ${f.qs.length}</span>
       </div>
       <div class="feuillet-body" style="grid-template-columns:1fr 1fr;">`;
@@ -1210,7 +1216,7 @@ function buildCorrige() {
       h += `<div class="q-row">
         <div class="q-id">Q${String(qNum).padStart(2,'0')}</div>
         <div class="q-body">
-          <div class="q-text">${q}</div>
+          <div class="q-text">${esc(q)}</div>
           <div class="q-btns">
             ${['A','B','C'].map(l => `
               <button class="cbtn${l === rep ? ' on ' + f.cls : ''}"
