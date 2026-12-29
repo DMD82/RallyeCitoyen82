@@ -4,70 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/PC/config.js"></script>
-<title>Veille médiatique — Rallye Citoyen 2026</title>
+<title>Veille médiatique, Rallye Citoyen 2026</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
 :root{
-  --navy:#1a2744;--navy-lt:#243358;--gold:#b8932a;--gold-lt:#f5ead4;--gold-mid:#e8d090;
-  --bg:#f2f0eb;--bg2:#e8e5de;--white:#fff;--text:#1a1e2e;--text2:#4a5068;--text3:#8a90a8;
-  --border:#dcd8ce;--border2:#c8c4b8;--shadow:rgba(26,39,68,0.08);
+  --navy:#121212;--navy-lt:#2b2b2b;--gold:#c9a23f;--gold-lt:#f7efdb;--gold-mid:#e8cb73;
+  --bg:#fbf8f0;--bg2:#f1ead9;--white:#fff;--text:#171717;--text2:#4b463b;--text3:#6f6857;
+  --border:#e4dcc8;--border2:#cfc5ac;--shadow:rgba(18,18,18,0.08);
   --fb:#1877f2;--fb-lt:#e7f0fd;--li:#0a66c2;--li-lt:#e8f1fb;
   --tw:#111;--tw-lt:#f0f0f0;--ig:#e1306c;--ig-lt:#fce4ec;
   --pr:#c0392b;--pr-lt:#fdecea;--ra:#e67e22;--ra-lt:#fef5ec;
   --st:#9b59b6;--st-lt:#f5eeff;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+body{font-family:Barlow,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
 header{background:var(--navy);padding:28px 24px 24px;text-align:center;position:relative;overflow:hidden;}
 header::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 1px,transparent 1px,transparent 12px);pointer-events:none;}
 .header-logo{width:80px;height:80px;object-fit:contain;margin-bottom:14px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.3));}
-.header-org{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px;}
-.header-title{font-family:'Libre Baskerville',serif;font-weight:700;font-size:24px;color:#fff;margin-bottom:10px;}
+.header-org{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px;}
+.header-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;color:#fff;margin-bottom:10px;}
 .header-meta{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-.meta-pill{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 14px;border-radius:20px;text-transform:uppercase;}
+.meta-pill{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;padding:4px 14px;border-radius:4px;text-transform:uppercase;}
 .meta-pill.date{background:var(--gold);color:var(--navy);}
 .meta-pill.lieu{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15);}
 main{flex:1;max-width:1100px;margin:0 auto;padding:28px 20px 60px;width:100%;}
 .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--border2);border-top-color:var(--navy);border-radius:50%;animation:rot .6s linear infinite;}
 @keyframes rot{to{transform:rotate(360deg)}}
 .loading-state{text-align:center;padding:60px;display:flex;flex-direction:column;align-items:center;gap:12px;}
-.loading-txt{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.loading-txt{font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);}
 
 /* ADD FORM */
-.add-form{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:22px;box-shadow:0 2px 8px var(--shadow);}
-.add-form-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.add-form{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:18px 22px;margin-bottom:22px;box-shadow:0 2px 8px var(--shadow);}
+.add-form-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
 .add-form-row{display:flex;gap:8px;flex-wrap:wrap;}
-.add-input{flex:1;min-width:200px;padding:9px 14px;background:var(--bg);border:1.5px solid var(--border2);border-radius:10px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--text);transition:border-color .15s;}
+.add-input{flex:1;min-width:200px;padding:9px 14px;background:var(--bg);border:1.5px solid var(--border2);border-radius:4px;font-family:Barlow,'Segoe UI',Arial,sans-serif;font-size:14px;color:var(--text);transition:border-color .15s;}
 .add-input:focus{outline:none;border-color:var(--navy);}
 .add-input.url{flex:2;}
-.add-btn{padding:9px 18px;background:var(--navy);border:none;border-radius:10px;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+.add-btn{padding:9px 18px;background:var(--navy);border:none;border-radius:4px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:7px;}
 .add-btn:hover{background:var(--navy-lt);}
 .add-btn:disabled{opacity:.5;cursor:not-allowed;}
-.add-msg{font-family:'IBM Plex Mono',monospace;font-size:11px;margin-top:8px;padding:6px 12px;border-radius:8px;display:none;}
-.add-msg.ok{display:block;background:var(--green-lt,#e8f5ed);color:#1a5a32;}
+.add-msg{font-family:'Barlow Condensed',sans-serif;font-size:14px;margin-top:8px;padding:6px 12px;border-radius:4px;display:none;}
+.add-msg.ok{display:block;background:var(--green-lt,#e6f3ea);color:#1f7a44;}
 .add-msg.err{display:block;background:#fdecea;color:var(--pr);}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:22px;}
-.stat{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:12px 14px;text-align:center;box-shadow:0 2px 8px var(--shadow);}
-.stat-val{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:24px;line-height:1;}
-.stat-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:4px;}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:12px 14px;text-align:center;box-shadow:0 2px 8px var(--shadow);}
+.stat-val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;line-height:1;}
+.stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);margin-top:4px;}
 
 /* VIZ */
-.viz{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:22px;box-shadow:0 2px 8px var(--shadow);}
-.viz-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.viz{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:18px 22px;margin-bottom:22px;box-shadow:0 2px 8px var(--shadow);}
+.viz-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
 .viz-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
 .viz-label{font-size:12px;font-weight:600;color:var(--text2);width:120px;flex-shrink:0;text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:7px;}
 .viz-bar-wrap{flex:1;height:20px;background:var(--bg2);border-radius:5px;overflow:hidden;}
 .viz-bar{height:100%;border-radius:5px;transition:width .7s ease;}
-.viz-count{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--text2);width:20px;}
+.viz-count{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;color:var(--text2);width:20px;}
 
 /* SECTIONS */
 .section{margin-bottom:32px;}
 .section-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
 .section-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.section-title{font-family:'Libre Baskerville',serif;font-weight:700;font-size:16px;color:var(--navy);}
-.section-count{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:2px 9px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--text3);}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--navy);}
+.section-count{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--bg2);border:1px solid var(--border);color:var(--text3);}
 .section.facebook .section-icon{background:var(--fb-lt);color:var(--fb);}
 .section.story     .section-icon{background:var(--st-lt);color:var(--st);}
 .section.instagram .section-icon{background:var(--ig-lt);color:var(--ig);}
@@ -78,15 +78,15 @@ main{flex:1;max-width:1100px;margin:0 auto;padding:28px 20px 60px;width:100%;}
 
 /* GRILLE */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
-.card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);transition:all .2s;display:flex;flex-direction:column;}
+.card{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);transition:all .2s;display:flex;flex-direction:column;}
 .card:hover{box-shadow:0 8px 24px var(--shadow);transform:translateY(-2px);}
 .card-preview{height:130px;background:var(--bg2);overflow:hidden;}
 .card-preview img{width:100%;height:100%;object-fit:cover;}
 .card-head{padding:10px 12px 8px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);}
 .card-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .card-source-wrap{flex:1;min-width:0;}
-.card-source{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.card-subtype{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;}
+.card-source{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-subtype{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;}
 .card.facebook .card-icon{background:var(--fb-lt);color:var(--fb);}
 .card.story    .card-icon{background:var(--st-lt);color:var(--st);}
 .card.instagram .card-icon{background:var(--ig-lt);color:var(--ig);}
@@ -95,22 +95,22 @@ main{flex:1;max-width:1100px;margin:0 auto;padding:28px 20px 60px;width:100%;}
 .card.presse    .card-icon{background:var(--pr-lt);color:var(--pr);}
 .card.radio     .card-icon{background:var(--ra-lt);color:var(--ra);}
 .card-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:7px;}
-.card-title{font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;color:var(--navy);line-height:1.4;flex:1;}
-.card-desc{font-size:11px;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--navy);line-height:1.4;flex:1;}
+.card-desc{font-size:14px;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;}
-.card-date{font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace;}
-.card-link{display:inline-flex;align-items:center;gap:4px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--navy);text-decoration:none;padding:4px 9px;border:1.5px solid var(--border2);border-radius:7px;transition:all .15s;}
+.card-date{font-size:13px;color:var(--text3);font-family:'Barlow Condensed',sans-serif;}
+.card-link{display:inline-flex;align-items:center;gap:4px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:var(--navy);text-decoration:none;padding:4px 9px;border:1.5px solid var(--border2);border-radius:7px;transition:all .15s;}
 .card-link:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
-.error-box{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center;}
+.error-box{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:32px;text-align:center;}
 @media print{header .meta-pill.lieu,.add-form{display:none!important;}.card{break-inside:avoid;}body{background:white;}}
 </style>
 </head>
 <body>
 
 <header>
-  <img src="../LogoRC2026.png" class="header-logo" alt="" onerror="this.style.display='none'">
+  <img src="../LogoRC2027.png" class="header-logo" alt="" onerror="this.style.display='none'">
   <div class="header-org">Délégation Militaire Départementale 82</div>
-  <div class="header-title">Veille médiatique — Rallye Citoyen 2026</div>
+  <div class="header-title">Veille médiatique, Rallye Citoyen 2026</div>
   <div class="header-meta">
     <span class="meta-pill date">12 mai 2026</span>
     <span class="meta-pill lieu">Complexe Jacques Chirac · Montauban</span>
@@ -203,7 +203,7 @@ function buildCard(m) {
     ? '<div class="card-preview"><img src="'+preview.image+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>'
     : '';
   var titleText = (preview && preview.title) ? preview.title
-    : (m.source + (m.subtype && m.subtype !== 'story' ? ' — '+(SUBTYPE_LABELS[m.subtype]||m.subtype) : ''));
+    : (m.source + (m.subtype && m.subtype !== 'story' ? ', '+(SUBTYPE_LABELS[m.subtype]||m.subtype) : ''));
   var descHTML  = (preview && preview.description) ? '<div class="card-desc">'+preview.description+'</div>' : '';
   var subtypeHTML = (m.subtype && m.subtype !== 'story') ? '<div class="card-subtype">'+(SUBTYPE_LABELS[m.subtype]||m.subtype)+'</div>' : '';
   return '<div class="card '+cls+'" id="card-'+m.id+'">' +
@@ -339,7 +339,7 @@ fetch(MEDIA_API_URL)
   .catch(function(err){
     document.getElementById('main').innerHTML =
       '<div class="error-box"><div style="font-size:32px;margin-bottom:12px">⚠️</div>'+
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:13px;color:var(--text3)">'+err.message+'</div>'+
+      '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:13px;color:var(--text3)">'+err.message+'</div>'+
       (MEDIA_API_URL==='VOTRE_URL_MEDIA_VEILLE_ICI'?'<div style="margin-top:10px;font-size:12px;color:var(--text3)">Renseignez MEDIA_API_URL dans media/index.html</div>':'')+
       '</div>';
   });
