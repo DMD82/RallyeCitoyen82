@@ -1,7 +1,7 @@
 // Garde la dernière version des pages pour ouvrir l'appli même sans réseau.
 // Le réseau passe toujours en premier : une mise à jour est vue tout de suite.
-const CACHE = 'notation-1';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/", "/theme.css", "/notation.js", "/PC/config.js", "/LogoRC2027.png"])).catch(() => {})); });
+const CACHE = 'notation-3';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/", "/theme.css", "/notation.js", "/jour.js", "/PC/pc.css", "/PC/logos.webp", "/PC/config.js", "/LogoRC2027.png"])).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('notation-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);

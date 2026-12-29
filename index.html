@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Notation">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/PC/pc.css">
 <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
@@ -19,11 +20,13 @@
   <button class="tete-ac" id="acc" aria-label="Accueil"><img src="/LogoRC2027.png" alt=""><span><b>Notation</b><small class="gn-brand-title">Rallye Citoyen 2027</small></span></button>
   <div class="tete-d"><button class="tb1" id="aide">Appeler</button></div>
 </header>
+<div id="dec" role="timer" hidden></div><div id="ech" hidden></div>
 <div class="appli seul" id="appli"><nav class="cote" id="rail" aria-label="Pages"></nav><div class="corps"><main id="vue"><p class="mut">Chargement...</p></main><footer>DMD 82, Rallye Citoyen</footer></div></div>
 <nav class="bas" id="bas" aria-label="Pages" hidden></nav>
 <dialog id="appel"></dialog><dialog id="urg"></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="/PC/config.js"></script>
+<script src="/jour.js"></script>
 <script src="/notation.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>

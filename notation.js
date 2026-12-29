@@ -5,15 +5,15 @@ const E = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) +
 const heure = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.getHours() + 'h' + String(d.getMinutes()).padStart(2, '0'); };
 const minSec = s => Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0');
 const RAISONS = ["Besoin qu'un membre passe à l'atelier", 'Il manque du matériel', 'Question sur les notes', "Une équipe n'a pas son livret", 'Problème technique'];
-const PAGES = { noter: 'Noter', notes: 'Mes notes', messages: 'Messages' };
+const PAGES = { accueil: 'Accueil', noter: 'Noter', notes: 'Mes notes', plan: 'Plan', messages: 'Messages' };
 
-const ICONES = {"noter": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 21h8\" /> <path d=\"m15 5 4 4\" /> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /></svg>", "notes": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /></svg>", "messages": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /></svg>"};
+const ICONES = {"accueil": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /></svg>", "plan": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /> <path d=\"M15 5.764v15\" /> <path d=\"M9 3.236v15\" /></svg>", "noter": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 21h8\" /> <path d=\"m15 5 4 4\" /> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /></svg>", "notes": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /></svg>", "messages": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /></svg>"};
 
 const garde = {
   lire(k, d) { try { return JSON.parse(localStorage.getItem('rc_nd_' + k)) ?? d; } catch (e) { return d; } },
   ecrire(k, v) { try { localStorage.setItem('rc_nd_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
-const S = { ateliers: [], reglages: { envoi: true, corrections: true }, page: 'noter', q: '', qe: '', f: vide(), equipes: [], notes: [], messages: [], demandes: [], err: '', info: '', reseau: true };
+const S = { ateliers: [], reglages: { envoi: true, corrections: true }, page: 'accueil', jour: { pos: {}, ech: [], dec: null, premieres: [] }, pls: 0, plz: '', plq: '', q: '', qe: '', f: vide(), equipes: [], notes: [], messages: [], demandes: [], err: '', info: '', reseau: true };
 let moi = garde.lire('moi', null), file = garde.lire('file', []), chrono = null, envoiEnCours = false;
 function vide() { return { equipe: '', v: [], c: null, r: '', id: '' }; }
 
@@ -21,7 +21,7 @@ async function api(action, o) {
   const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'part.' + action }, moi ? { atelier: moi.atelier, code: moi.code } : {}, o)) });
   return r.json();
 }
-function recevoir(r) { ['atelier', 'equipes', 'notes', 'messages', 'demandes', 'reglages'].forEach(k => { if (r[k]) S[k] = r[k]; }); garde.ecrire('cache', { atelier: S.atelier, equipes: S.equipes, notes: S.notes }); }
+function recevoir(r) { ['atelier', 'equipes', 'notes', 'messages', 'demandes', 'reglages', 'jour'].forEach(k => { if (r[k]) S[k] = r[k]; }); garde.ecrire('cache', { atelier: S.atelier, equipes: S.equipes, notes: S.notes, jour: S.jour }); }
 function dire(t) { const x = $('#toast'); x.textContent = t; x.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => { x.hidden = true; }, 3500); }
 const attente = () => file.filter(x => moi && x.atelier === moi.atelier);
 const equipe = n => S.equipes.find(e => e.n === String(n)) || { n: String(n), nom: 'Équipe ' + n, etab: '' };
@@ -38,7 +38,8 @@ async function vider() {
       const r = await api('noter', x);
       S.reseau = true;
       if (r.success) { recevoir(r); file = file.filter(y => y.id !== x.id); }
-      else { x.refus = r.message || 'Refusée par le serveur.'; if (r.codeRequis) x.refus = r.message; }
+      else if (r.codeRequis) { S.err = r.message; moi = null; garde.ecrire('moi', null); break; }
+      else x.refus = r.message || 'Refusée par le serveur.';
       garde.ecrire('file', file);
     }
   } catch (e) { S.reseau = false; }
@@ -57,7 +58,7 @@ async function actualiser() {
 }
 
 // ---------- Pages ----------
-const tete = () => `<div class="ate"><span class="num">${E(S.atelier.n)}</span><div><b>${E(S.atelier.nom)}</b><span>${S.atelier.bareme.map(c => c.max ? E(c.nom) + ' sur ' + c.max : 'Temps au chronomètre').join(', ')}, comportement sur 5</span></div><button class="lk" data-sortir>Changer</button></div>`;
+const tete = () => `<div class="ate">${JourJ.pic(S.atelier.n, S.atelier.nom)}<div><b>${E(S.atelier.nom)}</b><span>${S.atelier.bareme.map(c => c.max ? E(c.nom) + ' sur ' + c.max : 'Temps au chronomètre').join(', ')}, comportement sur 5</span></div><button class="lk" data-sortir>Changer</button></div>`;
 function bandeaux() {
   const a = attente(), ko = a.filter(x => x.refus), ok = a.filter(x => !x.refus);
   return S.messages.filter(m => !m.lu && m.niveau !== 'urgent').map(m => `<div class="mb${m.niveau === 'important' ? ' imp' : ''}" role="status"><strong>Message de l'organisation, ${heure(m.heure)}</strong><p>${E(m.texte)}</p><button class="btn" data-lu="${E(m.id)}">J'ai lu</button></div>`).join('')
@@ -71,6 +72,8 @@ function pageChoix() {
   const q = S.q.toLowerCase().trim(), L = S.ateliers.filter(a => !q || a.n === q || a.nom.toLowerCase().includes(q));
   if (S.choisi) {
     const a = S.choisi;
+    if (!S.reglages.codes) return `<div class="card code"><h2>C'est bien votre atelier ?</h2><p><strong>${E(a.nom)}</strong>, atelier ${E(a.n)}</p><p>Vos notes seront enregistrées pour cet atelier. Ce téléphone s'en souvient ensuite.</p>${S.err ? `<p class="err" role="alert">${E(S.err)}</p>` : ''}
+      <div class="bts"><button class="btn main" data-entrer>Oui, c'est mon atelier</button><button class="btn" data-retour>Non, revenir à la liste</button></div></div>`;
     return `<div class="card code"><h2>Code de l'atelier</h2><p><strong>${E(a.nom)}</strong>, atelier ${E(a.n)}</p><p>L'accueil vous a remis un code à 4 chiffres. Il est demandé une seule fois sur ce téléphone et protège vos notes.</p>
       <label class="lab" for="code">Code</label><input type="text" id="code" inputmode="numeric" maxlength="4" autocomplete="off">${S.err ? `<p class="err" role="alert">${E(S.err)}</p>` : ''}
       <div class="bts"><button class="btn main" data-entrer>Entrer</button><button class="btn" data-retour>Ce n'est pas mon atelier</button></div></div>`;
@@ -78,7 +81,7 @@ function pageChoix() {
   return `<div class="tit"><div><h1>Quel est votre atelier ?</h1><p>Le numéro est sur votre stand et dans votre dossier.</p></div></div>${S.err ? `<p class="err" role="alert">${E(S.err)}</p>` : ''}
     ${S.ateliers.length ? `<input type="search" id="q" placeholder="Numéro ou nom du partenaire" aria-label="Chercher un atelier" value="${E(S.q)}"><div class="lat" id="lat" style="margin-top:16px">${listeAteliers(L)}</div>` : '<div class="card"><h2>Pas encore d\'atelier</h2><p>La liste des ateliers de cette année apparaîtra ici quand l\'organisation l\'aura publiée.</p></div>'}`;
 }
-const listeAteliers = L => L.map(a => `<button data-at="${E(a.n)}"><span class="num">${E(a.n)}</span><span><b>${E(a.nom)}</b>${a.ferme ? '<small>Fermé</small>' : ''}</span><span aria-hidden="true">›</span></button>`).join('') || '<p>Aucun atelier ne correspond.</p>';
+const listeAteliers = L => L.map(a => `<button data-at="${E(a.n)}">${JourJ.pic(a.n, a.nom)}<span><b>${E(a.nom)}</b><small>Atelier ${E(a.n)}${a.ferme ? ', fermé' : ''}</small></span><span aria-hidden="true">›</span></button>`).join('') || '<p>Aucun atelier ne correspond.</p>';
 function listeEquipes() {
   const q = S.qe.toLowerCase().trim(), num = /^\d+$/.test(q), faites = {};
   S.notes.forEach(n => { if (!n.supprimee) faites[n.equipe] = 1; }); attente().forEach(x => { faites[x.equipe] = 1; });
@@ -96,7 +99,7 @@ function champs() {
 }
 function pageNoter() {
   const f = S.f, e = f.equipe && equipe(f.equipe);
-  return tete() + bandeaux() + (S.info ? `<div class="mb fait" role="status"><strong>${E(S.info)}</strong><button class="btn" data-p="notes">Voir mes notes</button></div>` : '')
+  return tete() + bandeaux() + (minuteIci() < 585 && jourJ() ? premieres() : '') + (S.info ? `<div class="mb fait" role="status"><strong>${E(S.info)}</strong><button class="btn" data-p="notes">Voir mes notes</button></div>` : '')
     + `<div class="duo not${e ? ' pris' : ''}"><section class="card pick"><h2>1. L'équipe</h2><input type="search" id="qe" placeholder="Numéro, nom ou établissement" aria-label="Chercher une équipe" autocomplete="off" value="${E(S.qe)}"><div class="eqs" id="eqs">${listeEquipes()}</div></section>
     <section class="card" id="saisie"><h2>2. Les notes</h2>${e ? `<div class="choisie"><b>${E(e.n)}</b><span><strong>${E(e.nom)}</strong><small>${E(e.etab)}</small></span>${f.id ? '<span class="tag wa">Correction</span>' : '<button class="lk" data-raz>Changer</button>'}</div>${champs()}${S.err ? `<p class="err" role="alert">${E(S.err)}</p>` : ''}<div class="fin">${f.id ? '<button class="btn" data-annuler>Annuler</button>' : ''}<button class="btn main" data-ok>${f.id ? 'Enregistrer la correction' : 'Enregistrer'}</button></div>` : "<p class=\"mut\">Choisissez d'abord une équipe.</p>"}</section></div>`;
 }
@@ -106,6 +109,39 @@ function pageNotes() {
     + (S.reglages.corrections ? '' : "<p>L'organisation a fermé les corrections. Vous pouvez encore lire vos notes.</p>")
     + `<div class="card lig0">${L.map(n => { const e = equipe(n.equipe); return `<div class="nt${n.supprimee ? ' sup' : ''}"><b>${E(n.equipe)}</b><div><strong>${E(e.nom)}</strong><small>${E(e.etab)}, ${heure(n.heure)}${n.modifie && !n.supprimee ? ', corrigée à ' + heure(n.modifie) : ''}</small></div><div>${E(lireNote(n.valeurs))}<small>Comportement ${n.comportement}/5${n.remarque ? ', ' + E(n.remarque) : ''}</small></div><span class="bts">${!S.reglages.corrections ? '' : n.supprimee ? `<button class="btn" data-retablir="${E(n.id)}">Rétablir</button>` : S.sup === n.id ? `<button class="btn stop" data-supok="${E(n.id)}">Oui, supprimer</button><button class="btn" data-supnon>Garder</button>` : `<button class="btn" data-mod="${E(n.id)}">Corriger</button><button class="btn red" data-sup="${E(n.id)}">Supprimer</button>`}</span></div>`; }).join('') || '<p>Aucune note pour le moment.</p>'}</div>`;
 }
+const hh = t => Math.floor(t / 60) + 'h' + String(t % 60).padStart(2, '0'), minuteIci = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+// Les heures ne comptent que le jour du Rallye : la veille, un essai ne doit pas afficher de fausse échéance.
+const jourJ = () => { try { return JSON.parse(localStorage.getItem('rc_edition')).date_evenement === new Date().toLocaleDateString('sv-SE'); } catch (e) { return false; } };
+const echeances = () => { const L = JourJ.ECH0(); (S.jour.ech || []).forEach(e => { const x = L.find(z => z.id === e.id); if (x) Object.assign(x, e); }); return L.sort((a, b) => a.t - b.t); };
+const premieres = () => `<div class="card"><h2>Vos premières équipes, à 9h30</h2>${S.jour.premieres.length ? S.jour.premieres.map(e => `<div class="fil"><strong>${E(e.n)}</strong><span>${E(e.nom)}<small>${E(e.etab)}. ${e.la ? 'Arrivée' : 'Pas encore arrivée'}</small></span></div>`).join('') + '<p class="mut">Elles viennent chez vous dès la fin de la cérémonie. Les suivantes choisissent leur atelier.</p>' : "<p>Aucune équipe ne vous est envoyée au départ. Les premières viendront d'elles-mêmes.</p>"}</div>`;
+const nomsAt = () => Object.fromEntries(S.ateliers.map(a => [a.n, a.nom]));
+function pageAccueil() {
+  const L = S.notes.filter(n => !n.supprimee), p = S.jour.pos[S.atelier.n], nn = L.filter(n => n.note !== null), moy = l => l.length ? (l.reduce((s, x) => s + x, 0) / l.length).toFixed(1).replace('.', ',') : '-', now = minuteIci(), ec = echeances();
+  return bandeaux() + (S.reglages.bilan && L.length ? `<div class="card"><h2>Le bilan de votre atelier</h2><div class="kp"><div><b>${L.length}</b><span>équipes reçues</span></div><div><b>${moy(nn.map(n => n.note))}</b><span>note moyenne sur 10</span></div><div><b>${moy(L.map(n => n.comportement))}</b><span>comportement moyen sur 5</span></div><div><b>${new Set(L.map(n => equipe(n.equipe).etab)).size}</b><span>établissements différents</span></div></div><p>Merci pour votre engagement auprès des jeunes.</p></div>` : '')
+    + `<div class="card votre">${JourJ.pic(S.atelier.n, S.atelier.nom)}<div><small>Votre atelier</small><h2>${E(S.atelier.nom)}</h2><p>Atelier ${E(S.atelier.n)}. ${S.atelier.bareme.map(c => c.max ? E(c.nom) + ' sur ' + c.max : 'Temps au chronomètre').join(', ')}, comportement sur 5.</p></div><div class="bts"><button class="btn main" data-p="noter">${ICONES.noter}Noter une équipe</button><button class="btn" data-p="notes">Mes notes (${L.length})</button>${S.reglages.plan !== false ? '<button class="btn" data-p="plan">Mon emplacement</button>' : ''}${S.reglages.passages ? '<a class="btn" href="/passages.html">Passages</a>' : ''}<button class="lk" data-sortir>Changer d'atelier</button></div></div>`
+    + (jourJ() && now < 585 || !jourJ() && S.jour.premieres.length ? premieres() : '')
+    + `<div class="duo d2"><div class="card"><h2>La journée</h2>${ec.map((e, i) => { const ici = jourJ() && now >= e.t && now < (ec[i + 1]?.t ?? 1080); return `<div class="fil${ici ? ' ici' : ''}"><strong>${hh(e.t)}</strong><span>${E(e.l)}${ici ? ' <span class="tag ve">En ce moment</span>' : ''}</span></div>`; }).join('')}</div><div class="card"><h2>Pour noter juste</h2><p><strong>9 ou 10</strong> : remarquable, à garder pour les meilleures équipes.</p><p><strong>7 ou 8</strong> : très bien. <strong>5 ou 6</strong> : correct.</p><p><strong>Moins de 5</strong> : l'épreuve n'est pas réussie.</p><p class="mut">Pour changer votre barème, écrivez ou appelez avant votre première note.</p></div></div>
+    <details class="card"><summary><strong>Mettre la Notation sur l'écran d'accueil</strong></summary><p>Elle s'ouvre ensuite comme une appli, même si le réseau est faible.</p><p><strong>iPhone</strong> : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p><p><strong>Android</strong> : dans Chrome, touchez le menu à trois points, puis « Installer l'application ».</p></details>`;
+}
+function pagePlan() {
+  const n = +S.atelier.n, pos = S.jour.pos, p = pos[n], noms = nomsAt(), q = S.plq.toLowerCase().trim(), Z = JourJ.ZN, o = S.pls && S.pls !== n && pos[S.pls] ? S.pls : 0, vo = k => JourJ.voisins(pos, k).map(v => `${E(String(noms[v] || 'Atelier ' + v).split(', ')[0])} (${v})`).join(' et ');
+  if (S.reglages.plan === false || !Object.keys(pos).length) return tete() + bandeaux() + '<div class="card"><h2>Plan du site</h2><p>L\'organisation n\'a pas encore publié le plan.</p></div>';
+  const ok = a => !q || a.n === q || a.nom.toLowerCase().includes(q), zs = Object.keys(Z).sort((a, b) => p ? (b === p.z) - (a === p.z) : 0);
+  return tete() + bandeaux() + `<div class="plp"><div class="card ou">${p ? `<small>Votre emplacement</small><h2>Zone ${p.z}, ${Z[p.z][0]}</h2><p>Repérez le panneau <strong>${p.z}</strong>, puis le numéro <strong>${n}</strong>.${vo(n) ? ` Vos voisins : ${vo(n)}.` : ''}</p><div class="bts"><button class="btn main" data-plz="${S.plz ? '' : p.z}">${S.plz ? 'Voir tout le site' : 'Agrandir ma zone'}</button><button class="btn" data-perdu>Je ne trouve pas mon stand</button></div>` : "<h2>Votre stand n'est pas encore placé</h2><p>Demandez votre emplacement à l'accueil.</p>"}</div>
+    <div class="plc" id="plc">${o ? `<div class="mb plinfo">${JourJ.pic(o, noms[o])}<div><strong>${E(noms[o])}</strong><p>Atelier ${o}, zone ${pos[o].z}, ${Z[pos[o].z][0]}.${vo(o) ? ' À côté : ' + vo(o) + '.' : ''}</p></div><button class="btn" data-pls="0">Fermer</button></div>` : ''}${JourJ.plan({ pos, zone: S.plz, sel: o || n, moi: n, k: 'ps' }, noms)}<p class="leg"><span><i class="l4"></i>Votre stand</span><span><i class="l1"></i>Autres ateliers</span></p></div>
+    <section class="card qui"><h2>Où sont les autres ?</h2><p>Touchez un nom, ou un stand sur le plan.</p><input type="search" id="plq" placeholder="Numéro ou partenaire" aria-label="Chercher un atelier" value="${E(S.plq)}">${zs.map(z => { const L = S.ateliers.filter(a => pos[a.n]?.z === z && ok(a)); return L.length ? `<details class="zo"${q || p && z === p.z ? ' open' : ''}><summary><b>${z}</b><span>${Z[z][0]}</span><i>${L.length}</i></summary>${L.map(a => `<button data-pls="${E(a.n)}" class="${+a.n === n ? 'moi' : ''}${+a.n === o ? ' on' : ''}">${JourJ.pic(a.n, a.nom)}<span><b>${E(a.nom)}</b>${+a.n === n ? '<small>Votre stand</small>' : ''}</span><em>${E(a.n)}</em></button>`).join('')}</details>` : ''; }).join('')}</section>
+    <div class="card utile"><h2>Points utiles</h2>${JourJ.POINTS.map(x => `<div class="fil"><strong>${x[4]}</strong><span>${x[0]}<small>${x[1]}</small></span></div>`).join('')}</div></div>`;
+}
+// Décompte lancé par la Direction, sinon prochaine échéance du jour
+function compte() {
+  const D = $('#dec'), H = $('#ech'), d = moi && S.jour.dec; let r = d ? Math.round((d.fin - Date.now()) / 1000) : -1, fin = false;
+  if (d && r <= 0 && d.apres !== false) { fin = true; r += 300; }
+  D.hidden = !(d && r > 0);
+  if (!D.hidden) { D.className = fin || r < 120 ? 'vite2' : ''; D.innerHTML = `<span>${fin ? 'Dernières notes' : E(d.x || 'Fin des ateliers dans')}</span><b>${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}</b>`; }
+  const e = moi && S.reglages.compte !== false && jourJ() && D.hidden && echeances().find(x => x.on && x.t > minuteIci()), m = e ? e.t - minuteIci() : 0;
+  H.hidden = !e; if (e) H.innerHTML = `<span>${E(e.l)}, ${hh(e.t)}</span><b>${m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min'}</b>`;
+}
+setInterval(compte, 1000);
 const ETATS = { nouvelle: ['wa', 'Envoyée'], prise: ['', 'Prise en charge'], reglee: ['ok', 'Réglée'] };
 function pageMessages() {
   return tete() + bandeaux() + `<div class="duo d2"><div class="card"><h2>Écrire à l'organisation</h2><p class="mut">Pour une urgence, appelez.</p><div class="chips">${RAISONS.map((r, i) => `<button data-raison="${i}" class="${S.raison === i ? 'on' : ''}" aria-pressed="${S.raison === i}">${r}</button>`).join('')}</div>
@@ -116,8 +152,9 @@ function pageMessages() {
 function peindre(discret) {
   const a = document.activeElement, saisie = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && $('#vue').contains(a);
   // Une actualisation ne doit jamais effacer ce que la personne est en train d'écrire.
+  compte();
   if (discret && (saisie || chrono || S.f.equipe)) { boutons(); urgence(); return; }
-  $('#vue').innerHTML = !moi || !S.atelier ? pageChoix() : S.page === 'notes' ? pageNotes() : S.page === 'messages' ? pageMessages() : pageNoter();
+  $('#vue').innerHTML = !moi || !S.atelier ? pageChoix() : S.page === 'accueil' ? pageAccueil() : S.page === 'plan' ? pagePlan() : S.page === 'notes' ? pageNotes() : S.page === 'messages' ? pageMessages() : pageNoter();
   boutons(); urgence();
 }
 function boutons() {
@@ -170,7 +207,7 @@ document.addEventListener('click', async ev => {
   if (b.id === 'aide') return appeler();
   if ('fermer' in d) return $('#appel').close();
   if (d.p) { S.page = d.p; S.err = ''; S.info = ''; S.sup = null; if (d.p !== 'noter') { arreter(); S.f = vide(); } peindre(); return scrollTo(0, 0); }
-  if (d.at) { S.choisi = S.ateliers.find(a => a.n === d.at); S.err = ''; peindre(); return $('#code').focus(); }
+  if (d.at) { S.choisi = S.ateliers.find(a => a.n === d.at); S.err = ''; peindre(); scrollTo(0, 0); return ($('#code') || $('[data-entrer]')).focus(); }
   if ('retour' in d) { S.choisi = null; S.err = ''; return peindre(); }
   if ('entrer' in d) return entrer(b);
   if ('sortir' in d) {
@@ -208,10 +245,10 @@ document.addEventListener('click', async ev => {
   if (d.oublier && confirm('Cette note ne sera pas enregistrée. La retirer ?')) { file = file.filter(x => x.id !== d.oublier); garde.ecrire('file', file); peindre(); }
 });
 async function entrer(b) {
-  const code = $('#code').value.trim();
-  if (!/^\d{4}$/.test(code)) { S.err = 'Le code a 4 chiffres.'; peindre(); return $('#code').focus(); }
+  const code = $('#code') ? $('#code').value.trim() : '';
+  if ($('#code') && !/^\d{4}$/.test(code)) { S.err = 'Le code a 4 chiffres.'; peindre(); return $('#code').focus(); }
   moi = { atelier: S.choisi.n, code };
-  if (await agir('entrer', {}, b)) { garde.ecrire('moi', moi); S.page = 'noter'; S.choisi = null; } else moi = null;
+  if (await agir('entrer', {}, b)) { garde.ecrire('moi', moi); S.page = 'accueil'; S.choisi = null; } else { moi = null; try { const i = await api('init', {}); if (i.success) S.reglages = i.reglages; } catch (e) { /* hors réseau : on garde les réglages connus */ } }
   peindre(); if (moi) vider();
 }
 document.addEventListener('input', ev => {
@@ -221,6 +258,15 @@ document.addEventListener('input', ev => {
   else if (t.id === 'rem') S.f.r = t.value; else if (t.id === 'dt') S.dt = t.value; else if (t.id === 'tel') S.tel = t.value;
   else if (d.nb !== undefined) S.f.v[+d.nb] = t.value === '' ? null : Number(t.value.replace(',', '.'));
   else if (d.min !== undefined || d.sec !== undefined) { const i = +(d.min ?? d.sec), p = t.closest('.chr'); S.f.v[i] = (+p.querySelector('[data-min]').value || 0) * 60 + (+p.querySelector('[data-sec]').value || 0); $('#chrono').textContent = minSec(S.f.v[i]); }
+});
+document.addEventListener('input', ev => { if (ev.target.id === 'plq') { S.plq = ev.target.value; const p = ev.target.selectionStart; $('#vue').innerHTML = pagePlan(); const x = $('#plq'); x.focus(); x.setSelectionRange(p, p); } });
+document.addEventListener('click', ev => {
+  const g = ev.target.closest('.plan [data-k],[data-pls],[data-plz],[data-perdu]'); if (!g) return;
+  if (g.dataset.k === 'ps') S.pls = +g.dataset.x; else if (g.dataset.k === 'pz') S.plz = S.plz === g.dataset.x ? '' : g.dataset.x;
+  else if (g.dataset.pls !== undefined) S.pls = +g.dataset.pls; else if (g.dataset.plz !== undefined) S.plz = g.dataset.plz;
+  else { S.page = 'messages'; S.dt = 'Je ne trouve pas mon stand'; S.raison = 0; peindre(); dire("Touchez « Envoyer » : un membre du PC viendra vous guider."); return; }
+  if (S.pls && S.plz && S.jour.pos[S.pls]?.z !== S.plz) S.plz = '';
+  $('#vue').innerHTML = pagePlan(); if (S.pls && $('#plc').getBoundingClientRect().top < 0) $('#plc').scrollIntoView({ behavior: 'smooth' });
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'code') $('[data-entrer]').click(); });
 $('#urg').addEventListener('cancel', ev => ev.preventDefault());
