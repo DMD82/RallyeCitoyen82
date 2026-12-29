@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Passages Ateliers — Rallye Citoyen 2026</title>
+<title>Passages Ateliers, Rallye Citoyen 2026</title>
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
 
   :root {
-    --navy:    #1a2744;
-    --navy-lt: #243358;
-    --gold:    #b8932a;
-    --gold-lt: #f5ead4;
-    --gold-mid:#e8d090;
-    --bg:      #f2f0eb;
-    --bg2:     #e8e5de;
+    --navy:    #121212;
+    --navy-lt: #2b2b2b;
+    --gold:    #c9a23f;
+    --gold-lt: #f7efdb;
+    --gold-mid:#e8cb73;
+    --bg:      #fbf8f0;
+    --bg2:     #f1ead9;
     --white:   #ffffff;
-    --text:    #1a1e2e;
-    --text2:   #4a5068;
-    --text3:   #8a90a8;
-    --border:  #dcd8ce;
-    --border2: #c8c4b8;
-    --green:   #1a5a32;
-    --green-lt:#e8f5ed;
-    --red:     #8b1a1a;
-    --shadow:  rgba(26,39,68,0.08);
+    --text:    #171717;
+    --text2:   #4b463b;
+    --text3:   #6f6857;
+    --border:  #e4dcc8;
+    --border2: #cfc5ac;
+    --green:   #1f7a44;
+    --green-lt:#e6f3ea;
+    --red:     #a5131b;
+    --shadow:  rgba(18,18,18,0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  body { font-family: Barlow,'Segoe UI',Arial,sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
   
   
@@ -44,11 +44,11 @@
   /* ── NAV ── */
   .nav-wrap { background: var(--bg2); border-bottom: 1px solid var(--border); }
   nav { display: flex; align-items: center; padding: 0 20px; max-width: 1100px; margin: 0 auto; }
-  .tab { padding: 11px 16px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+  .tab { padding: 11px 16px; font-family: 'Barlow Condensed',sans-serif; font-weight: 600; font-size:14px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
   .tab:hover { color: var(--text2); }
   .tab.active { color: var(--navy); border-bottom-color: var(--gold); }
   .nav-spacer { flex: 1; }
-  .nav-info { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text3); display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+  .nav-info { font-family: 'Barlow Condensed',sans-serif; font-size:13px; color: var(--text3); display: flex; align-items: center; gap: 8px; padding: 8px 0; }
   .btn-refresh { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: var(--text3); transition: all .15s; }
   .btn-refresh:hover { border-color: var(--navy); color: var(--navy); }
 
@@ -60,31 +60,31 @@
   /* ── TOOLBAR ── */
   .toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
   .search-wrap { position: relative; flex: 1; min-width: 200px; }
-  .search-wrap input { width: 100%; padding: 9px 14px 9px 36px; background: var(--white); border: 1.5px solid var(--border2); border-radius: 10px; font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: var(--text); transition: border-color .15s; }
+  .search-wrap input { width: 100%; padding: 9px 14px 9px 36px; background: var(--white); border: 1.5px solid var(--border2); border-radius:4px; font-family: Barlow,'Segoe UI',Arial,sans-serif; font-size: 14px; color: var(--text); transition: border-color .15s; }
   .search-wrap input:focus { outline: none; border-color: var(--navy); }
   .search-wrap::before { content: '🔍'; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; pointer-events: none; }
 
   .sort-btns { display: flex; gap: 6px; }
-  .sort-btn { padding: 8px 14px; background: var(--white); border: 1.5px solid var(--border2); border-radius: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); cursor: pointer; transition: all .15s; }
+  .sort-btn { padding: 8px 14px; background: var(--white); border: 1.5px solid var(--border2); border-radius:4px; font-family: 'Barlow Condensed',sans-serif; font-size:14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); cursor: pointer; transition: all .15s; }
   .sort-btn:hover { border-color: var(--navy); color: var(--navy); }
   .sort-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
 
-  .stat-pill { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--border); color: var(--text2); white-space: nowrap; }
+  .stat-pill { font-family: 'Barlow Condensed',sans-serif; font-size:14px; font-weight: 600; padding: 3px 10px; border-radius:4px; background: var(--bg2); border: 1px solid var(--border); color: var(--text2); white-space: nowrap; }
 
-  /* ── VUE COMPTAGE — TABLEAU ── */
-  .tbl-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow); }
-  .tbl-header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--text3); }
-  .tbl-cnt { font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: var(--white); border: 1px solid var(--border); padding: 2px 8px; border-radius: 10px; }
+  /* ── VUE COMPTAGE, TABLEAU ── */
+  .tbl-wrap { background: var(--white); border: 1px solid var(--border); border-radius:4px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow); }
+  .tbl-header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-family: 'Barlow Condensed',sans-serif; font-weight: 600; font-size:13px; letter-spacing:.05em; text-transform: uppercase; color: var(--text3); }
+  .tbl-cnt { font-family: 'Barlow Condensed',sans-serif; font-size:14px; background: var(--white); border: 1px solid var(--border); padding: 2px 8px; border-radius:4px; }
   table { width: 100%; border-collapse: collapse; }
   thead tr { background: var(--bg); }
-  th { padding: 9px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); text-align: center; border-bottom: 1px solid var(--border); font-weight: 600; }
+  th { padding: 9px 14px; font-family: 'Barlow Condensed',sans-serif; font-size:13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); text-align: center; border-bottom: 1px solid var(--border); font-weight: 600; }
   th:first-child { text-align: left; }
   td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 13px; text-align: center; }
   td:first-child { text-align: left; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: var(--bg); }
 
-  .atelier-num { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; color: var(--text3); }
+  .atelier-num { font-family: 'Barlow Condensed',sans-serif; font-weight: 600; font-size: 12px; color: var(--text3); }
   .atelier-nom { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 1px; }
 
   /* Barre de progression passages */
@@ -95,8 +95,8 @@
   .prog-fill.medium { background: var(--gold); }
   .prog-fill.low    { background: #e0c0c0; }
 
-  .passages-num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 15px; color: var(--navy); min-width: 28px; }
-  .moy-chip { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: var(--bg2); color: var(--text2); }
+  .passages-num { font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 15px; color: var(--navy); min-width: 28px; }
+  .moy-chip { font-family: 'Barlow Condensed',sans-serif; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius:4px; background: var(--bg2); color: var(--text2); }
 
   /* ── VUE CARTES ── */
   .cartes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
@@ -104,7 +104,7 @@
   .carte {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius:4px;
     overflow: hidden;
     box-shadow: 0 2px 8px var(--shadow);
     transition: box-shadow .2s, transform .2s;
@@ -120,13 +120,13 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .carte-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: .1em; margin-bottom: 3px; }
-  .carte-nom { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: 13px; color: var(--navy); line-height: 1.3; }
+  .carte-num { font-family: 'Barlow Condensed',sans-serif; font-size:13px; font-weight: 600; color: var(--text3); letter-spacing:.05em; margin-bottom: 3px; }
+  .carte-nom { font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 13px; color: var(--navy); line-height: 1.3; }
   .carte-badge { flex-shrink: 0; }
   .passages-badge {
-    font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 16px;
+    font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 16px;
     background: var(--navy); color: var(--gold-mid);
-    padding: 4px 10px; border-radius: 8px;
+    padding: 4px 10px; border-radius:4px;
     min-width: 40px; text-align: center;
   }
 
@@ -134,7 +134,7 @@
     padding: 8px 14px;
     border-bottom: 1px solid var(--border);
     display: flex; gap: 16px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    font-family: 'Barlow Condensed',sans-serif; font-size:14px;
     color: var(--text3);
   }
   .carte-stat strong { color: var(--text2); font-weight: 600; }
@@ -142,7 +142,7 @@
   .carte-equipes { padding: 10px 14px; }
   .equipes-liste { display: flex; flex-wrap: wrap; gap: 5px; }
   .eq-tag {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+    font-family: 'Barlow Condensed',sans-serif; font-size:14px; font-weight: 600;
     padding: 2px 8px; border-radius: 6px;
     background: var(--bg); border: 1px solid var(--border);
     color: var(--text2);
@@ -156,44 +156,44 @@
   /* ── ÉTATS ── */
   .state-box { padding: 48px; text-align: center; }
   .state-icon { font-size: 36px; margin-bottom: 12px; }
-  .state-title { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+  .state-title { font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 6px; }
   .state-desc { font-size: 13px; color: var(--text3); line-height: 1.5; }
   .spin-dark { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--border2); border-top-color: var(--navy); border-radius: 50%; animation: rot .6s linear infinite; }
   @keyframes rot { to { transform: rotate(360deg); } }
 
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: var(--navy); color: white; padding: 11px 22px; border-radius: 30px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; z-index: 999; transition: transform .25s ease; letter-spacing: .04em; box-shadow: 0 8px 30px rgba(26,39,68,0.25); white-space: nowrap; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: var(--navy); color: white; padding: 11px 22px; border-radius: 30px; font-family: 'Barlow Condensed',sans-serif; font-size: 12px; z-index: 999; transition: transform .25s ease; letter-spacing: .04em; box-shadow: 0 8px 30px rgba(18,18,18,0.25); white-space: nowrap; }
   .toast.on { transform: translateX(-50%) translateY(0); }
   .toast.err { background: var(--red); }
 
   /* ── LIGNES DÉPLIABLES ── */
   .atelier-row { cursor: pointer; transition: background .15s; }
-  .atelier-row:hover td { background: #eef0f8 !important; }
-  .atelier-row.open td { background: #e8edf5 !important; }
+  .atelier-row:hover td { background: #f7efdb !important; }
+  .atelier-row.open td { background: #f1ead9 !important; }
   .toggle-icon {
     display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; border-radius: 4px;
     background: var(--bg2); border: 1px solid var(--border);
-    font-size: 10px; font-weight: 700; color: var(--text3);
+    font-size:13px; font-weight: 700; color: var(--text3);
     transition: all .2s; flex-shrink: 0; margin-right: 8px;
     font-family: monospace; cursor: pointer;
   }
   .atelier-row.open .toggle-icon { background: var(--navy); color: white; border-color: var(--navy); }
   .detail-row { display: none; }
   .detail-row.visible { display: table-row; }
-  .detail-inner { background: #f8f9fd; border-top: 1px solid var(--border); }
+  .detail-inner { background: #fdfbf5; border-top: 1px solid var(--border); }
   .detail-inner table { min-width: unset; margin: 0; }
-  .detail-inner thead tr { background: #eef0f8; }
-  .detail-inner th { padding: 6px 12px; font-size: 9px; background: #eef0f8; }
-  .detail-inner td { padding: 7px 12px; font-size: 12px; background: #f8f9fd; border-bottom: 1px solid var(--border); }
+  .detail-inner thead tr { background: #f7efdb; }
+  .detail-inner th { padding: 6px 12px; font-size:12px; background: #f7efdb; }
+  .detail-inner td { padding: 7px 12px; font-size: 12px; background: #fdfbf5; border-bottom: 1px solid var(--border); }
   .detail-inner tr:last-child td { border-bottom: none; }
-  .detail-inner tr:hover td { background: #eef0f8 !important; }
+  .detail-inner tr:hover td { background: #f7efdb !important; }
   .note-bar-wrap { display: flex; align-items: center; gap: 8px; }
   .note-bar { flex: 1; max-width: 60px; height: 5px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
   .note-bar-fill { height: 100%; border-radius: 3px; }
   .note-bar-fill.high   { background: var(--green); }
   .note-bar-fill.medium { background: var(--gold); }
   .note-bar-fill.low    { background: #e0a0a0; }
-  .note-val { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; color: var(--navy); }
+  .note-val { font-family: 'Barlow Condensed',sans-serif; font-weight: 600; font-size: 12px; color: var(--navy); }
 
 </style>
 </head>
@@ -258,7 +258,7 @@
 
     <div class="tbl-wrap">
       <div class="tbl-header">
-        Ateliers visités par équipe — cliquer pour voir le détail
+        Ateliers visités par équipe, cliquer pour voir le détail
         <span class="tbl-cnt" id="cntEquipes">0</span>
       </div>
       <div id="bodyEquipes">
@@ -403,9 +403,9 @@ function renderAteliers(data) {
       const notePct = Math.round((e.note / 10) * 100);
       const noteCls = e.note >= 7 ? 'high' : e.note >= 4 ? 'medium' : 'low';
       detail += `<tr>
-        <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy)">${e.num}</span></td>
+        <td><span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;color:var(--navy)">${e.num}</span></td>
         <td>${esc(e.nom) || '—'}</td>
-        <td style="color:var(--text3);font-size:11px">${esc(e.etab) || '—'}</td>
+        <td style="color:var(--text3);font-size:14px">${esc(e.etab) || '—'}</td>
         <td style="text-align:center">
           <div class="note-bar-wrap" style="justify-content:center">
             <span class="note-val">${e.note}</span>
@@ -413,7 +413,7 @@ function renderAteliers(data) {
           </div>
         </td>
         <td style="text-align:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text2)">${e.comport}</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text2)">${e.comport}</span>
         </td>
       </tr>`;
     });
@@ -423,7 +423,7 @@ function renderAteliers(data) {
   });
 
   h += `</tbody></table>
-    <div style="padding:10px 14px;background:var(--bg);border-top:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);text-align:right">
+    <div style="padding:10px 14px;background:var(--bg);border-top:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--text3);text-align:right">
       Total passages : <strong style="color:var(--navy)">${totalPassages}</strong>
       &nbsp;·&nbsp; Moy. par atelier : <strong style="color:var(--navy)">${data.length ? Math.round(totalPassages/data.length*10)/10 : 0}</strong>
     </div>`;
@@ -544,7 +544,7 @@ function renderEquipes(data) {
           <div>
             <div class="atelier-num">${e.num}</div>
             <div class="atelier-nom">${esc(e.nom) || '—'}</div>
-            <div style="font-size:11px;color:var(--text3)">${esc(e.etab) || ''}</div>
+            <div style="font-size:14px;color:var(--text3)">${esc(e.etab) || ''}</div>
           </div>
         </div>
       </td>
@@ -577,7 +577,7 @@ function renderEquipes(data) {
       const notePct = Math.round((a.note / 10) * 100);
       const noteCls = a.note >= 7 ? 'high' : a.note >= 4 ? 'medium' : 'low';
       h += `<tr>
-        <td><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy)">${a.numAtelier}</span></td>
+        <td><span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;color:var(--navy)">${a.numAtelier}</span></td>
         <td>${esc(a.nomAtelier) || '—'}</td>
         <td style="text-align:center">
           <div class="note-bar-wrap" style="justify-content:center">
@@ -586,7 +586,7 @@ function renderEquipes(data) {
           </div>
         </td>
         <td style="text-align:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text2)">${a.comport}</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text2)">${a.comport}</span>
         </td>
       </tr>`;
     });

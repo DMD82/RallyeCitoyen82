@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bonus / Malus — Rallye Citoyen 2026</title>
+<title>Bonus / Malus, Rallye Citoyen 2026</title>
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
 
   :root {
-    --navy:    #1a2744;
-    --navy-lt: #243358;
-    --gold:    #b8932a;
-    --gold-lt: #f5ead4;
-    --bg:      #f2f0eb;
-    --bg2:     #e8e5de;
+    --navy:    #121212;
+    --navy-lt: #2b2b2b;
+    --gold:    #c9a23f;
+    --gold-lt: #f7efdb;
+    --bg:      #fbf8f0;
+    --bg2:     #f1ead9;
     --white:   #ffffff;
-    --text:    #1a1e2e;
-    --text2:   #4a5068;
-    --text3:   #8a90a8;
-    --border:  #dcd8ce;
-    --border2: #c8c4b8;
-    --green:   #1a5a32;
-    --green-lt:#e8f5ed;
-    --red:     #8b1a1a;
+    --text:    #171717;
+    --text2:   #4b463b;
+    --text3:   #6f6857;
+    --border:  #e4dcc8;
+    --border2: #cfc5ac;
+    --green:   #1f7a44;
+    --green-lt:#e6f3ea;
+    --red:     #a5131b;
     --red-lt:  #f5e8e8;
-    --shadow:  rgba(26,39,68,0.08);
+    --shadow:  rgba(18,18,18,0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  body { font-family: Barlow,'Segoe UI',Arial,sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
   /* ── HEADER ── */
   header { background: var(--navy); padding: 20px 24px 18px; position: relative; overflow: hidden; }
@@ -38,22 +38,22 @@
   .header-inner { display: flex; align-items: center; gap: 14px; max-width: 780px; margin: 0 auto; }
   .header-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); }
   .header-text { flex: 1; }
-  .header-back { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,0.35); text-decoration: none; transition: color .15s; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .header-back { font-family: 'Barlow Condensed',sans-serif; font-size:13px; font-weight: 600; letter-spacing:.05em; text-transform: uppercase; color: rgba(255,255,255,0.35); text-decoration: none; transition: color .15s; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .header-back:hover { color: rgba(232,208,144,0.8); }
-  .header-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(232,208,144,0.7); margin-bottom: 3px; }
-  .header-title { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: 18px; color: var(--white); }
+  .header-label { font-family: 'Barlow Condensed',sans-serif; font-size:13px; font-weight: 600; letter-spacing:.05em; text-transform: uppercase; color: rgba(232,208,144,0.7); margin-bottom: 3px; }
+  .header-title { font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 18px; color: var(--white); }
 
   /* ── NAV WRAP ── */
   .nav-wrap { background: var(--white); border-bottom: 1px solid var(--border); }
   nav { display: flex; align-items: center; padding: 0 20px; max-width: 780px; margin: 0 auto; }
-  .tab { padding: 11px 16px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; display: flex; align-items: center; gap: 8px; }
+  .tab { padding: 11px 16px; font-family: 'Barlow Condensed',sans-serif; font-weight: 600; font-size:14px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; display: flex; align-items: center; gap: 8px; }
   .tab:hover { color: var(--text2); }
   .tab.active { color: var(--navy); border-bottom-color: var(--gold); }
-  .tab .n { background: var(--bg2); border: 1px solid var(--border); color: var(--text3); font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 600; transition: all .15s; }
+  .tab .n { background: var(--bg2); border: 1px solid var(--border); color: var(--text3); font-size:13px; padding: 1px 6px; border-radius:4px; font-weight: 600; transition: all .15s; }
   .tab.active .n { background: var(--navy); color: var(--white); border-color: var(--navy); }
   .nav-spacer { flex: 1; }
-  .nav-info { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
-  .btn-refresh { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 11px; cursor: pointer; color: var(--text3); transition: all .15s; }
+  .nav-info { font-family: 'Barlow Condensed',sans-serif; font-size:13px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
+  .btn-refresh { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size:14px; cursor: pointer; color: var(--text3); transition: all .15s; }
   .btn-refresh:hover { border-color: var(--navy); color: var(--navy); }
 
   /* ── MAIN ── */
@@ -62,18 +62,18 @@
   .panel.active { display: block; }
 
   /* ── SECTION ── */
-  .section { background: var(--white); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow); }
-  .section-head { padding: 10px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--text3); }
+  .section { background: var(--white); border: 1px solid var(--border); border-radius:4px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow); }
+  .section-head { padding: 10px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); font-family: 'Barlow Condensed',sans-serif; font-size:13px; font-weight: 600; letter-spacing:.05em; text-transform: uppercase; color: var(--text3); }
   .section-body { padding: 16px; }
 
   /* ── SELECT ── */
   .select-wrap { position: relative; }
-  .select-wrap select { width: 100%; padding: 11px 36px 11px 14px; background: var(--bg); border: 1.5px solid var(--border2); border-radius: 10px; color: var(--text); font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; appearance: none; cursor: pointer; transition: border-color .15s; }
-  .select-wrap select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(26,39,68,0.08); }
+  .select-wrap select { width: 100%; padding: 11px 36px 11px 14px; background: var(--bg); border: 1.5px solid var(--border2); border-radius:4px; color: var(--text); font-family: Barlow,'Segoe UI',Arial,sans-serif; font-size: 15px; font-weight: 600; appearance: none; cursor: pointer; transition: border-color .15s; }
+  .select-wrap select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(18,18,18,0.08); }
   .select-wrap::after { content: '▾'; position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 13px; pointer-events: none; }
 
   .motifs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .motifs button { padding: 10px 14px; border: 1.5px solid var(--border2); border-radius: 10px; background: var(--white); color: var(--text); font: 600 14px 'Source Sans 3', sans-serif; cursor: pointer; }
+  .motifs button { padding: 10px 14px; border: 1.5px solid var(--border2); border-radius:4px; background: var(--white); color: var(--text); font: 600 14px Barlow,'Segoe UI',Arial,sans-serif; cursor: pointer; }
   .motifs button:hover, .motifs button:focus-visible { border-color: var(--navy); }
   .aide-champ { font-size: 13px; color: var(--text2); margin-top: 8px; }
   .motif-input.manque { border-color: var(--red); background: var(--red-lt); }
@@ -84,9 +84,9 @@
 
   .val-btn {
     padding: 14px 8px;
-    border-radius: 12px;
+    border-radius:4px;
     border: 2px solid transparent;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'Barlow Condensed',sans-serif;
     font-weight: 700;
     font-size: 18px;
     cursor: pointer;
@@ -101,17 +101,17 @@
   .val-btn.selected { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
   .val-btn.neg.selected { background: var(--red); color: white; border-color: var(--red); }
   .val-btn.pos.selected { background: var(--green); color: white; border-color: var(--green); }
-  .val-sub { font-size: 10px; font-weight: 400; margin-top: 4px; opacity: 0.7; font-family: 'Source Sans 3', sans-serif; }
+  .val-sub { font-size:13px; font-weight: 400; margin-top: 4px; opacity: 0.7; font-family: Barlow,'Segoe UI',Arial,sans-serif; }
 
   /* ── MOTIF ── */
-  .motif-input { width: 100%; padding: 10px 14px; background: var(--bg); border: 1.5px solid var(--border2); border-radius: 10px; font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: var(--text); transition: border-color .15s; }
+  .motif-input { width: 100%; padding: 10px 14px; background: var(--bg); border: 1.5px solid var(--border2); border-radius:4px; font-family: Barlow,'Segoe UI',Arial,sans-serif; font-size: 14px; color: var(--text); transition: border-color .15s; }
   .motif-input:focus { outline: none; border-color: var(--navy); }
   .motif-input::placeholder { color: var(--text3); }
 
   /* ── RÉSUMÉ ── */
-  .resume-bar { background: var(--navy); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .resume-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
-  .resume-val { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 22px; }
+  .resume-bar { background: var(--navy); border-radius:4px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .resume-label { font-family: 'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:.05em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
+  .resume-val { font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 22px; }
   .resume-val.pos { color: #5ecf8a; }
   .resume-val.neg { color: #e07070; }
   .resume-val.zero { color: rgba(255,255,255,0.3); }
@@ -119,7 +119,7 @@
 
   /* ── BOUTONS ── */
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { padding: 10px 18px; border: 1.5px solid var(--border2); border-radius: 10px; background: var(--white); color: var(--text); font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 7px; box-shadow: 0 1px 4px var(--shadow); }
+  .btn { padding: 10px 18px; border: 1.5px solid var(--border2); border-radius:4px; background: var(--white); color: var(--text); font-family: Barlow,'Segoe UI',Arial,sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 7px; box-shadow: 0 1px 4px var(--shadow); }
   .btn:hover { box-shadow: 0 3px 10px var(--shadow); transform: translateY(-1px); }
   .btn.primary { background: var(--navy); border-color: var(--navy); color: white; font-weight: 700; }
   .btn.primary:hover { background: var(--navy-lt); }
@@ -128,34 +128,34 @@
   .btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; box-shadow: none; }
 
   /* ── TABLEAU HISTORIQUE ── */
-  .tbl-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow); }
-  .tbl-head { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--text3); }
-  .tbl-cnt { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text3); background: var(--white); border: 1px solid var(--border); padding: 2px 8px; border-radius: 10px; }
+  .tbl-wrap { background: var(--white); border: 1px solid var(--border); border-radius:4px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow); }
+  .tbl-head { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-family: 'Barlow Condensed',sans-serif; font-weight: 600; font-size:13px; letter-spacing:.05em; text-transform: uppercase; color: var(--text3); }
+  .tbl-cnt { font-family: 'Barlow Condensed',sans-serif; font-size:14px; color: var(--text3); background: var(--white); border: 1px solid var(--border); padding: 2px 8px; border-radius:4px; }
   table { width: 100%; border-collapse: collapse; }
   thead tr { background: var(--bg); }
-  th { padding: 8px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); text-align: left; border-bottom: 1px solid var(--border); font-weight: 600; }
+  th { padding: 8px 12px; font-family: 'Barlow Condensed',sans-serif; font-size:13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); text-align: left; border-bottom: 1px solid var(--border); font-weight: 600; }
   td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 13px; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: var(--bg); }
-  .eq-num { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--navy); }
-  .val-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; padding: 3px 10px; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; }
+  .eq-num { font-family: 'Barlow Condensed',sans-serif; font-weight: 600; color: var(--navy); }
+  .val-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; padding: 3px 10px; border-radius:4px; font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 14px; }
   .val-chip.pos { background: var(--green-lt); color: var(--green); }
   .val-chip.neg { background: var(--red-lt); color: var(--red); }
-  .total-chip { background: var(--navy); color: white; padding: 2px 10px; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px; }
+  .total-chip { background: var(--navy); color: white; padding: 2px 10px; border-radius:4px; font-family: 'Barlow Condensed',sans-serif; font-weight: 700; font-size: 13px; }
   .empty { padding: 36px; text-align: center; color: var(--text3); font-style: italic; font-size: 13px; }
 
   /* ── TOAST ── */
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: var(--navy); color: white; padding: 11px 22px; border-radius: 30px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; z-index: 999; transition: transform .25s ease; letter-spacing: .04em; box-shadow: 0 8px 30px rgba(26,39,68,0.25); white-space: nowrap; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: var(--navy); color: white; padding: 11px 22px; border-radius: 30px; font-family: 'Barlow Condensed',sans-serif; font-size: 12px; z-index: 999; transition: transform .25s ease; letter-spacing: .04em; box-shadow: 0 8px 30px rgba(18,18,18,0.25); white-space: nowrap; }
   .toast.on { transform: translateX(-50%) translateY(0); }
   .toast.ok  { background: var(--green); }
   .toast.err { background: var(--red); }
   .toast.wrn { background: var(--gold); color: var(--navy); }
-  .bm-equipe-row { background: var(--white); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+  .bm-equipe-row { background: var(--white); border: 1px solid var(--border); border-radius:4px; margin-bottom: 8px; overflow: hidden; }
   .bm-equipe-header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer; transition: background .15s; }
   .bm-equipe-header:hover { background: var(--bg); }
   .bm-detail { border-top: 1px solid var(--border); }
   .bm-detail.hidden { display: none; }
-  .toggle-icon { display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:var(--bg2);border:1px solid var(--border);font-size:9px;font-weight:700;color:var(--text3);flex-shrink:0;font-family:monospace; }
+  .toggle-icon { display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:var(--bg2);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text3);flex-shrink:0;font-family:monospace; }
 
   .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: rot .6s linear infinite; }
   @keyframes rot { to { transform: rotate(360deg); } }
@@ -163,17 +163,17 @@
   .loading-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
   .loading-overlay.hidden { display: none; }
   .loading-logo { width: 64px; height: 64px; object-fit: contain; }
-  .loading-txt { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em; color: var(--text3); text-transform: uppercase; }
+  .loading-txt { font-family: 'Barlow Condensed',sans-serif; font-size:14px; letter-spacing:.05em; color: var(--text3); text-transform: uppercase; }
   .spin-dark { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--border2); border-top-color: var(--navy); border-radius: 50%; animation: rot .6s linear infinite; }
 
-  .field-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+  .field-label { font-family: 'Barlow Condensed',sans-serif; font-size:13px; font-weight: 600; letter-spacing:.05em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
   .field-wrap { margin-bottom: 16px; }
 </style>
 </head>
 <body>
 
 <div class="loading-overlay" id="loadingOverlay">
-  <img src="LogoRC2026.png" class="loading-logo" alt="" onerror="this.style.display='none'">
+  <img src="LogoRC2027.png" class="loading-logo" alt="" onerror="this.style.display='none'">
   <div class="spin-dark"></div>
   <div class="loading-txt">Chargement…</div>
 </div>
@@ -261,8 +261,8 @@
       <div id="tblBody"><div class="empty">Aucune attribution pour le moment</div></div>
     </div>
     <!-- Réinitialisation Bonus/Malus -->
-    <div style="margin-top:16px;background:var(--white);border:1px solid #e0c0c0;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);">
-      <div style="padding:9px 16px;background:var(--bg2);border-bottom:1px solid #e0c0c0;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--red);">⚠ Réinitialisation</div>
+    <div style="margin-top:16px;background:var(--white);border:1px solid #e0c0c0;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);">
+      <div style="padding:9px 16px;background:var(--bg2);border-bottom:1px solid #e0c0c0;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--red);">⚠ Réinitialisation</div>
       <div style="padding:14px 16px;">
         <button class="btn danger" onclick="demanderReset('bonusmalus')">
           🗑 Réinitialiser tous les Bonus / Malus
@@ -332,7 +332,7 @@ async function chargerDonnees(silent = false) {
       equipesData.forEach(e => {
         const o = document.createElement('option');
         o.value = e.num;
-        o.textContent = `${e.num} — ${e.nom}  ·  ${e.etab}`;
+        o.textContent = `${e.num}, ${e.nom}  ·  ${e.etab}`;
         sel.appendChild(o);
       });
       if (prev) sel.value = prev;
@@ -393,7 +393,7 @@ function updateResume() {
   const rv  = document.getElementById('resumeVal');
   const re  = document.getElementById('resumeEquipe');
 
-  re.textContent = eq ? `${eq.num} — ${eq.nom}` : 'Aucune équipe sélectionnée';
+  re.textContent = eq ? `${eq.num}, ${eq.nom}` : 'Aucune équipe sélectionnée';
 
   if (selectedVal !== null) {
     rv.textContent = (selectedVal > 0 ? '+' : '') + selectedVal;
@@ -500,7 +500,7 @@ function renderHistorique() {
       <div class="bm-detail hidden" id="detail-${rid}">
         <table style="width:100%;border-collapse:collapse;font-size:12px">
           <thead><tr style="background:var(--bg)">
-            <th style="padding:6px 10px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;color:var(--text3)">Heure</th>
+            <th style="padding:6px 10px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.08em;color:var(--text3)">Heure</th>
             <th style="padding:6px 10px;text-align:center">Valeur</th>
             <th style="padding:6px 10px;text-align:left">Motif</th>
             <th style="padding:6px 10px;text-align:left">Attribué par</th>
@@ -508,10 +508,10 @@ function renderHistorique() {
     eq.entries.forEach(e2 => {
       const isPos = e2.valeur > 0;
       h += `<tr style="border-top:1px solid var(--border)">
-        <td style="padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)">${esc(e2.horodatage) || '—'}</td>
+        <td style="padding:6px 10px;font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--text3)">${esc(e2.horodatage) || '—'}</td>
         <td style="padding:6px 10px;text-align:center"><span class="val-chip ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : ''}${e2.valeur}</span></td>
         <td style="padding:6px 10px;color:var(--text2)">${esc(e2.motif) || '—'}</td>
-        <td style="padding:6px 10px;color:var(--text3);font-size:11px">${esc(e2.attribuePar) || '—'}</td>
+        <td style="padding:6px 10px;color:var(--text3);font-size:14px">${esc(e2.attribuePar) || '—'}</td>
       </tr>`;
     });
     h += `</tbody></table>
@@ -574,7 +574,7 @@ function demanderReset(cible) {
   const labels = {
     filrouge:   'Toutes les réponses du Fil Rouge (Saisie Fil Rouge + scores)',
     bonusmalus: 'Tous les Bonus/Malus (colonne Comportement remise à 3)',
-    all:        'TOUT — Fil Rouge ET Bonus/Malus'
+    all:        'TOUT, Fil Rouge ET Bonus/Malus'
   };
   document.getElementById('modalResetTxt').innerHTML =
     `Vous allez réinitialiser :<br><br>
@@ -644,9 +644,9 @@ function toast(msg, type) {
     <div class="modal-body" id="modalResetTxt"></div>
     <div style="margin-bottom:16px">
       <input type="password" id="resetMdp" placeholder="Mot de passe…"
-        style="width:100%;padding:10px 14px;border:1.5px solid var(--border2);border-radius:10px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--text);background:var(--bg);transition:border-color .15s;"
+        style="width:100%;padding:10px 14px;border:1.5px solid var(--border2);border-radius:4px;font-family:Barlow,'Segoe UI',Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg);transition:border-color .15s;"
         onkeydown="if(event.key==='Enter')confirmerReset()">
-      <div id="resetErreur" style="color:var(--red);font-size:12px;margin-top:6px;min-height:16px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;"></div>
+      <div id="resetErreur" style="color:var(--red);font-size:12px;margin-top:6px;min-height:16px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;"></div>
     </div>
     <div class="modal-actions">
       <button class="btn" onclick="annulerReset()">Annuler</button>
