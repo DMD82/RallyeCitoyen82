@@ -1,6 +1,6 @@
 // ============================================================
 // NAV.JS — Navigation PC Organisation
-// Rallye Citoyen 2026 — dmd82.fr/PC
+// Rallye Citoyen 2027 — dmd82.fr/PC
 // ============================================================
 
 // Code du PC organisation : demandé quand le serveur l'exige, gardé le temps de l'onglet.
@@ -94,9 +94,9 @@ function injectNav() {
       <img src="../LogoRC2026.png" class="gn-logo" alt="" onerror="this.style.display='none'">
       <div class="gn-brand">
         <div class="gn-brand-sup">DMD 82 · PC Organisation</div>
-        <div class="gn-brand-title">Rallye Citoyen 2026</div>
+        <div class="gn-brand-title">Rallye Citoyen 2027</div>
       </div>
-      <span class="gn-date">12 mai 2026</span>
+      <span class="gn-date">18 mai 2027</span>
       <button class="gn-ham" id="gnHam" onclick="gnToggle()" aria-label="Navigation">
         <span></span><span></span><span></span>
       </button>

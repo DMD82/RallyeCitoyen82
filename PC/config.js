@@ -1,6 +1,6 @@
 // ============================================================
 // CONFIGURATION CENTRALE — dmd82.fr
-// Rallye Citoyen 2026
+// Rallye Citoyen
 //
 // ⚠️ C'est le SEUL fichier à modifier quand l'URL change.
 //    Après chaque nouveau déploiement Apps Script, mettez
@@ -15,7 +15,7 @@ const API_NOTATION_URL = 'https://script.google.com/macros/s/AKfycbzqY4hHG2AGScT
 // Ils sont dans Apps Script (Paramètres du projet > Propriétés du script).
 
 // ── Année affichée ──────────────────────────────────────────
-// L'année, la date et le logo viennent d'Organisation, page « Changer d'année ».
+// L'année, la date, le thème et le logo viennent d'Organisation, page « Changer d'année ».
 // Tant que rien n'y est réglé, les pages gardent ce qui est écrit dedans.
 (function () {
   const CLE = 'rc_edition';
@@ -28,6 +28,8 @@ const API_NOTATION_URL = 'https://script.google.com/macros/s/AKfycbzqY4hHG2AGScT
     document.querySelectorAll('.gn-date, .meta-pill.date').forEach(x => {
       x.textContent = m ? new Date(m[1], m[2] - 1, m[3]).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : e.annee;
     });
+    const theme = String(e.theme || '').replace(/\s+,/g, ',').trim();
+    if (theme) document.querySelectorAll('.theme-main').forEach(x => { x.textContent = theme; });
     if (/^https:\/\//.test(e.logo_url || '')) document.querySelectorAll('img[src*="LogoRC"]').forEach(i => { i.onerror = null; i.src = e.logo_url; });
   }
   window.addEventListener('DOMContentLoaded', async function () {
