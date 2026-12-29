@@ -91,7 +91,7 @@ function injectNav() {
   wrap.className = 'gn-wrap';
   wrap.innerHTML = `
     <div class="gn-top">
-      <img src="../LogoRC2026.png" class="gn-logo" alt="" onerror="this.style.display='none'">
+      <img src="../LogoRC2027.png" class="gn-logo" alt="" onerror="this.style.display='none'">
       <div class="gn-brand">
         <div class="gn-brand-sup">DMD 82 · PC Organisation</div>
         <div class="gn-brand-title">Rallye Citoyen 2027</div>
