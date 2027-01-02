@@ -1,6 +1,6 @@
 // Garde la dernière version des pages pour ouvrir l'appli même sans réseau.
 // Le réseau passe toujours en premier : une mise à jour est vue tout de suite.
-const CACHE = 'pc-2';
+const CACHE = 'pc-3';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "pc.css", "pc.js", "config.js", "logos.webp", "../LogoRC2027.png"])).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('pc-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
